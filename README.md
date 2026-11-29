@@ -1,44 +1,44 @@
 # okayokay101.github.io
 
-[English](README.md) | [ภาษาไทย](README_TH.md)
+Personal portfolio website for Tanatep Promtee (`@OkayOkay101`), showcasing GitHub repositories and YouTube videos on [GitHub Pages](https://okayokay101.github.io/).
 
-Personal student portfolio website for Tanatep Promtee (ธณาเทพ พรมที), a Computer Science student at Udon Thani Rajabhat University, hosted on GitHub Pages at [okayokay101.github.io](https://okayokay101.github.io/).
+[English](README.md) | [ภาษาไทย](README_TH.md)
 
 ## Features
 
-- **Navigation & Layout:** Sticky header navigation linking to `#profile`, `#skills`, `#projects`, `#education`, `#activities`, and `#contact`, with responsive styling for screens `<= 768px`.
-- **Profile:** Displays avatar (`somedude.jpg`), university details, and areas of interest (Artificial Intelligence, Web Development, Data Science, Game Development).
-- **Skills Grid:** Organized into Programming, AI & Data, Tools & Platforms, and Soft Skills.
-- **Projects Showcase:** Cards linking to repositories including [PHP-Shopping-Web](https://github.com/OkayOkay101/PHP-Shopping-Web) and [DATA-SCI-PRACTICE](https://github.com/OkayOkay101/DATA-SCI-PRACTICE).
-- **Education & Activities:** Chronological timeline cards for academic background, hackathons, competitions, and certifications.
-- **Contact:** Direct links for email, GitHub, social profiles, and location.
+- **Readable Paper/Ink UI:** Light editorial theme (`#FAF9F6` / `#0F172A`) with `16px` base typography and `1.7` line height.
+- **GitHub Repositories:** Live sync via the [GitHub REST API](https://api.github.com/users/OkayOkay101/repos) with an offline fallback list, category filters, and search.
+- **YouTube Showcase:** Independent section for [OkayOkay101-Dev](https://www.youtube.com/@OkayOkay101-Dev) with thumbnails and an inline modal player (`youtube-nocookie.com`).
+- **Navigation & Accessibility:** Bilingual TH/EN toggle, `⌘K` / `Ctrl+K` quick-search modal, responsive mobile drawer, and keyboard focus rings.
 
 ## Tech Stack
 
-- **Markup & Styling:** Static HTML5 and embedded CSS3 (`index.html`)
-- **Icons:** Font Awesome 6.4.0 (loaded via CDN)
+- **Frontend:** Static HTML5 and vanilla JavaScript (`index.html`)
+- **Styling & Icons:** [Tailwind CSS](https://cdn.tailwindcss.com/3.4.17) (`3.4.17` CDN) and [Lucide Icons](https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js) (`0.460.0` CDN)
+- **Fonts:** `Noto Sans Thai`, `Inter`, and `JetBrains Mono` via Google Fonts
 - **Hosting:** GitHub Pages
 
-## Project Structure
+## Project Layout
 
 | Path | Purpose |
 |---|---|
-| `index.html` | Single-page portfolio markup and embedded styles |
-| `somedude.jpg` | Profile image |
-| `favicon.ico` | Legacy browser favicon |
-| `favicon.svg` | Vector SVG favicon (`OK` monogram) |
-| `.gitattributes` | Git line-ending / attribute configuration |
+| [index.html](index.html) | Single-file portfolio markup, styles, and client script |
+| [somedude.jpg](somedude.jpg) | Profile avatar image |
+| [favicon.ico](favicon.ico) | Legacy browser favicon |
+| [favicon.svg](favicon.svg) | Vector SVG favicon |
+| [LICENSE](LICENSE) | MIT License |
+| [.gitattributes](.gitattributes) | Git line-ending configuration |
 
-## Setup / Usage
+## Setup & Usage
 
-No build step or dependencies are required. Visit the live site at [https://okayokay101.github.io/](https://okayokay101.github.io/), or preview locally:
+No build step or package installation is required. Visit the [live portfolio](https://okayokay101.github.io/), or preview locally:
 
 ```bash
 python -m http.server 8000
 ```
 
-Then open `http://localhost:8000/` in your browser (or open `index.html` directly).
+Then open [localhost:8000](http://localhost:8000/) in your browser.
 
 ## License
 
-No `LICENSE` file is included in this repository. All rights reserved by the author.
+Licensed under the [MIT License](LICENSE).

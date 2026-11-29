@@ -1,15 +1,17 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tanatep Promtee (OkayOkay101) — Multi-Disciplinary Engineer Portfolio</title>
+  <title>Tanatep Promtee (OkayOkay101) — Portfolio</title>
+  <meta name="description" content="พอร์ตโฟลิโอของ ธณาเทพ พรมที (Tanatep Promtee / OkayOkay101) รวมผลงานซอฟต์แวร์บน GitHub และผลงานวิดีโอบน YouTube" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="alternate icon" href="favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -21,6 +23,7 @@
           colors: {
             paper: '#FAF9F6',
             ink: '#0F172A',
+            body: '#1E293B',
             muted: '#475569',
             line: '#E2E8F0',
           }
@@ -31,8 +34,10 @@
   <style>
     body {
       background-color: #FAF9F6;
-      color: #0F172A;
+      color: #1E293B;
       font-family: "Noto Sans Thai", "Inter", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
     .card-surface {
@@ -42,1080 +47,725 @@
     }
     .card-surface:hover {
       border-color: #CBD5E1;
-      box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.1);
+      transform: translateY(-1px);
     }
-    .fade-in {
-      animation: fadeIn 0.22s ease-out;
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .placeholder-grid {
-      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
-      background-size: 16px 16px;
+    @media (prefers-reduced-motion: reduce) {
+      .card-surface { transition: none; }
+      .card-surface:hover { transform: none; }
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-slate-900 selection:text-white">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-ink focus:text-white focus:rounded-lg focus:text-sm focus:font-medium">
+    ข้ามไปยังเนื้อหาหลัก
+  </a>
 
   <!-- Top Navigation -->
-  <header class="sticky top-0 z-40 bg-paper/90 backdrop-blur-md border-b border-line">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <button type="button" data-nav="home" class="flex items-center gap-2.5 text-left group focus:outline-none">
-        <span class="w-8 h-8 rounded-lg bg-ink text-white font-mono text-xs font-semibold flex items-center justify-center group-hover:bg-slate-700 transition">TP</span>
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-line">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink rounded-lg p-1 -ml-1">
+        <img src="somedude.jpg" alt="Tanatep Promtee" class="w-9 h-9 rounded-full object-cover border border-line" />
         <div class="leading-tight">
-          <div class="text-sm font-semibold tracking-tight text-ink">Tanatep Promtee</div>
-          <div class="text-[11px] font-mono text-muted">@OkayOkay101</div>
+          <div class="text-sm font-bold text-ink">Tanatep Promtee</div>
+          <div class="text-xs font-mono text-muted">@OkayOkay101</div>
         </div>
-      </button>
+      </a>
 
       <!-- Desktop Nav -->
-      <nav class="hidden md:flex items-center gap-1" id="desktop-nav"></nav>
+      <nav class="hidden md:flex items-center gap-1" aria-label="Main navigation">
+        <a href="#projects" class="px-3.5 py-2 rounded-lg text-sm font-medium text-muted hover:text-ink hover:bg-slate-100 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink" data-i18n="navProjects">ผลงาน GitHub</a>
+        <a href="#youtube" class="px-3.5 py-2 rounded-lg text-sm font-medium text-muted hover:text-ink hover:bg-slate-100 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink" data-i18n="navYoutube">YouTube</a>
+        <a href="#about" class="px-3.5 py-2 rounded-lg text-sm font-medium text-muted hover:text-ink hover:bg-slate-100 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink" data-i18n="navAbout">เกี่ยวกับ &amp; ติดต่อ</a>
+      </nav>
 
       <!-- Right Controls -->
-      <div class="flex items-center gap-2">
-        <button type="button" id="cmd-btn" title="Quick Navigation (Ctrl+K)" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-mono text-muted bg-white border border-line rounded-lg hover:border-slate-400 transition">
+      <div class="flex items-center gap-2.5">
+        <button type="button" id="cmd-btn" title="Quick Search (Ctrl+K)" class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 text-xs font-mono text-muted bg-white border border-line rounded-lg hover:border-slate-400 hover:text-ink transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
           <i data-lucide="search" class="w-3.5 h-3.5"></i>
           <span>⌘K</span>
         </button>
 
-        <!-- TH / EN Toggle (Thai First) -->
         <div class="inline-flex rounded-lg border border-line bg-white p-0.5" role="group" aria-label="Language toggle">
-          <button type="button" id="lang-th" class="px-2.5 py-1 text-xs font-semibold rounded-md transition">TH</button>
-          <button type="button" id="lang-en" class="px-2.5 py-1 text-xs font-semibold rounded-md transition">EN</button>
+          <button type="button" id="lang-th" class="px-2.5 py-1 text-xs font-semibold rounded-md transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">TH</button>
+          <button type="button" id="lang-en" class="px-2.5 py-1 text-xs font-semibold rounded-md transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">EN</button>
         </div>
 
-        <button type="button" data-nav="contact" id="nav-cta-btn" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-ink text-white text-xs font-medium hover:bg-slate-800 transition">
-          <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i>
-          <span id="nav-cta-label">นัดสัมภาษณ์</span>
-        </button>
-
-        <!-- Mobile Menu Button -->
-        <button type="button" id="mobile-menu-btn" class="md:hidden p-2 rounded-lg border border-line bg-white text-ink hover:bg-slate-50" aria-label="Toggle Menu">
-          <i data-lucide="menu" class="w-4 h-4"></i>
+        <button type="button" id="mobile-menu-btn" class="md:hidden p-2 rounded-lg border border-line bg-white text-ink hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink" aria-label="Toggle Menu" aria-expanded="false">
+          <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Nav Drawer -->
-    <div id="mobile-nav" class="hidden md:hidden border-t border-line bg-white px-4 py-3 space-y-1"></div>
+    <!-- Mobile Nav -->
+    <div id="mobile-nav" class="hidden md:hidden border-t border-line bg-white px-5 py-3 space-y-1">
+      <a href="#projects" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-body hover:bg-slate-100" data-i18n="navProjects">ผลงาน GitHub</a>
+      <a href="#youtube" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-body hover:bg-slate-100" data-i18n="navYoutube">YouTube</a>
+      <a href="#about" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-body hover:bg-slate-100" data-i18n="navAbout">เกี่ยวกับ &amp; ติดต่อ</a>
+    </div>
   </header>
 
   <!-- Main Content -->
-  <main id="app-main" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12"></main>
+  <main id="main-content" class="flex-1 max-w-5xl w-full mx-auto px-5 sm:px-8 py-10 sm:py-16 space-y-20">
+
+    <!-- Hero -->
+    <section id="top" class="pt-2 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-6">
+        <img src="somedude.jpg" alt="Tanatep Promtee" class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border border-line shadow-xs shrink-0" />
+        <div class="space-y-2">
+          <p class="text-xs font-mono uppercase tracking-wider text-muted" data-i18n="heroEyebrow">
+            Developer · Game &amp; AI Tool Builder · Creator
+          </p>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-ink leading-tight" data-i18n="heroTitle">
+            สวัสดีครับ ผมธณาเทพ พรมที (OkayOkay101)
+          </h1>
+        </div>
+      </div>
+
+      <p class="text-base sm:text-lg text-body leading-relaxed max-w-2xl" data-i18n="heroDesc">
+        นักพัฒนาสายเกม เว็บแอป และเครื่องมือ AI — หน้านี้รวบรวมผลงานซอฟต์แวร์ทั้งหมดจาก GitHub และวิดีโอแอนิเมชันจากช่อง YouTube ไว้ในที่เดียว แบบอ่านง่าย สบายตา
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <a href="#projects" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-ink text-white text-sm font-medium hover:bg-slate-800 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2">
+          <i data-lucide="folder-git-2" class="w-4 h-4"></i>
+          <span data-i18n="ctaRepos">ดูผลงาน GitHub (<span id="repo-count-pill">19</span>)</span>
+        </a>
+        <a href="#youtube" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-line text-ink text-sm font-medium hover:bg-slate-50 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2">
+          <i data-lucide="youtube" class="w-4 h-4 text-rose-600"></i>
+          <span data-i18n="ctaYoutube">ดูช่อง YouTube</span>
+        </a>
+        <a href="https://github.com/OkayOkay101" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-muted hover:text-ink transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <i data-lucide="github" class="w-4 h-4"></i>
+          <span>github.com/OkayOkay101</span>
+        </a>
+      </div>
+    </section>
+
+    <hr class="border-line" />
+
+    <!-- GitHub Repositories Section -->
+    <section id="projects" class="space-y-6 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-1.5">
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink" data-i18n="reposTitle">ผลงานทั้งหมดบน GitHub</h2>
+          <p class="text-sm sm:text-base text-muted" data-i18n="reposSubtitle">
+            รวมโปรเจกต์เกม เครื่องมือ AI เว็บแอป และสคริปต์วิเคราะห์ข้อมูล — ค้นหาหรือกรองตามหมวดหมู่ได้
+          </p>
+        </div>
+        <span id="repo-sync-status" class="text-xs font-mono text-muted shrink-0"></span>
+      </div>
+
+      <!-- Filter + Search Bar -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div id="repo-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter repositories"></div>
+        <div class="relative w-full md:w-64">
+          <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="repo-search" type="search" class="w-full pl-10 pr-4 py-2 text-sm bg-white border border-line rounded-xl text-ink placeholder:text-slate-400 focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink" placeholder="ค้นหาโปรเจกต์..." />
+        </div>
+      </div>
+
+      <!-- Repo Grid (Spacious 2-Column) -->
+      <div id="repo-grid" class="grid md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <hr class="border-line" />
+
+    <!-- YouTube Section (Independent from GitHub) -->
+    <section id="youtube" class="space-y-6 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-rose-600 font-semibold">
+            <i data-lucide="youtube" class="w-4 h-4"></i>
+            <span>@OkayOkay101-Dev</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink" data-i18n="ytTitle">ผลงานบน YouTube</h2>
+          <p class="text-sm sm:text-base text-muted" data-i18n="ytSubtitle">
+            คลิปแอนิเมชันและคอนเทนต์จากช่อง YouTube ของผม — กดเพื่อรับชมในหน้านี้หรือเปิดดูบน YouTube ได้เลย
+          </p>
+        </div>
+        <a href="https://www.youtube.com/@OkayOkay101-Dev" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-line text-sm font-medium text-ink hover:bg-slate-50 transition shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span data-i18n="ytVisitChannel">ไปที่ช่อง YouTube</span>
+          <i data-lucide="external-link" class="w-4 h-4 text-muted"></i>
+        </a>
+      </div>
+
+      <div id="yt-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <hr class="border-line" />
+
+    <!-- About & Contact -->
+    <section id="about" class="space-y-6 scroll-mt-24">
+      <div class="space-y-1.5">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink" data-i18n="aboutTitle">เกี่ยวกับ &amp; ช่องทางติดต่อ</h2>
+        <p class="text-sm sm:text-base text-muted max-w-2xl" data-i18n="aboutDesc">
+          ชอบสร้างของที่ใช้งานได้จริง ตั้งแต่งานเกม 2D/WebGPU เครื่องมือ AI สำหรับนักพัฒนา ไปจนถึงเว็บแอปและระบบอัตโนมัติ
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-5">
+        <div class="card-surface rounded-2xl p-6 space-y-2">
+          <div class="text-xs font-mono uppercase tracking-wider text-muted" data-i18n="stackLabel">เทคโนโลยีที่ใช้บ่อย</div>
+          <div class="text-base font-semibold text-ink">Python · TypeScript · JS</div>
+          <p class="text-sm text-muted">HTML/Tailwind, PixiJS, WebGPU, Streamlit, Flutter/Dart, Docker</p>
+        </div>
+
+        <a href="https://github.com/OkayOkay101" target="_blank" rel="noopener noreferrer" class="card-surface rounded-2xl p-6 space-y-2 block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <div class="flex items-center justify-between text-muted">
+            <span class="text-xs font-mono uppercase tracking-wider">GitHub</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </div>
+          <div class="text-base font-semibold text-ink">@OkayOkay101</div>
+          <p class="text-sm text-muted" data-i18n="ghCardDesc">ดูซอร์สโค้ดและรีโปทั้งหมด</p>
+        </a>
+
+        <a href="https://www.youtube.com/@OkayOkay101-Dev" target="_blank" rel="noopener noreferrer" class="card-surface rounded-2xl p-6 space-y-2 block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <div class="flex items-center justify-between text-muted">
+            <span class="text-xs font-mono uppercase tracking-wider">YouTube</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </div>
+          <div class="text-base font-semibold text-ink">@OkayOkay101-Dev</div>
+          <p class="text-sm text-muted" data-i18n="ytCardDesc">ดูคลิปทั้งหมดและติดตามช่อง</p>
+        </a>
+      </div>
+    </section>
+
+  </main>
 
   <!-- Footer -->
   <footer class="border-t border-line bg-white/70 mt-12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
-      <div id="footer-copy">© 2026 Tanatep Promtee (OkayOkay101). Built with clean HTML, Tailwind CSS &amp; Chart.js.</div>
-      <div class="flex items-center gap-4">
-        <a href="https://github.com/OkayOkay101" target="_blank" rel="noopener noreferrer" class="hover:text-ink inline-flex items-center gap-1 font-mono">
-          <i data-lucide="github" class="w-3.5 h-3.5"></i> GitHub
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-muted">
+      <div>© 2026 Tanatep Promtee (OkayOkay101)</div>
+      <div class="flex items-center gap-5">
+        <a href="https://github.com/OkayOkay101" target="_blank" rel="noopener noreferrer" class="hover:text-ink inline-flex items-center gap-1.5">
+          <i data-lucide="github" class="w-4 h-4"></i> GitHub
         </a>
-        <button type="button" data-nav="contact" class="hover:text-ink font-medium" id="footer-contact-btn">ติดต่อ / นัดสัมภาษณ์</button>
+        <a href="https://www.youtube.com/@OkayOkay101-Dev" target="_blank" rel="noopener noreferrer" class="hover:text-ink inline-flex items-center gap-1.5">
+          <i data-lucide="youtube" class="w-4 h-4"></i> YouTube
+        </a>
       </div>
     </div>
   </footer>
 
-  <!-- Command Palette Modal -->
-  <div id="cmd-modal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-start justify-center pt-20 px-4">
-    <div class="bg-white border border-line rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden">
-      <div class="flex items-center gap-2.5 px-4 py-3 border-b border-line">
-        <i data-lucide="terminal" class="w-4 h-4 text-muted"></i>
-        <input id="cmd-input" type="text" class="w-full text-sm focus:outline-none bg-transparent" placeholder="พิมพ์คำสั่งหรือค้นหาหน้า..." />
-        <button type="button" id="cmd-close" class="text-xs font-mono text-muted px-1.5 py-0.5 border border-line rounded">ESC</button>
+  <!-- Video Player Modal -->
+  <div id="video-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+    <div class="bg-white border border-line rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden">
+      <div class="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-line">
+        <h3 id="video-modal-title" class="text-sm sm:text-base font-semibold text-ink truncate"></h3>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="video-modal-yt-link" href="#" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-muted hover:text-ink px-2.5 py-1 rounded-lg border border-line">YouTube ↗</a>
+          <button type="button" id="video-modal-close" class="p-1.5 rounded-lg text-muted hover:text-ink hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink" aria-label="Close video">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
       </div>
-      <div id="cmd-list" class="max-h-72 overflow-y-auto p-2 space-y-1"></div>
+      <div class="aspect-video bg-black">
+        <iframe id="video-modal-iframe" class="w-full h-full" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-ink text-white text-xs sm:text-sm px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 max-w-sm">
-    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-    <span id="toast-msg"></span>
+  <!-- Command Palette Modal (⌘K) -->
+  <div id="cmd-modal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-start justify-center pt-20 px-4" role="dialog" aria-modal="true" aria-label="Quick search">
+    <div class="bg-white border border-line rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden">
+      <div class="flex items-center gap-2.5 px-4 py-3.5 border-b border-line">
+        <i data-lucide="search" class="w-4 h-4 text-muted"></i>
+        <input id="cmd-input" type="text" class="w-full text-sm text-ink focus:outline-none bg-transparent" placeholder="ค้นหาโปรเจกต์ หรือวิดีโอ..." />
+        <button type="button" id="cmd-close" class="text-xs font-mono text-muted px-2 py-0.5 border border-line rounded">ESC</button>
+      </div>
+      <div id="cmd-list" class="max-h-80 overflow-y-auto p-2 space-y-1"></div>
+    </div>
   </div>
 
   <script>
     const STATE = {
       lang: 'th',
-      page: 'home',
-      caseId: null,
-      lens: 'all', // 'all' | 'automation' | 'cybersecurity' | 'ai'
-      projectFilter: 'all',
-      chartInstance: null,
+      category: 'all',
+      search: '',
     };
 
     const COPY = {
       th: {
-        nav: [
-          { id: 'home', label: 'หน้าแรก' },
-          { id: 'skills', label: 'ทักษะ (T-Shape)' },
-          { id: 'projects', label: 'ผลงาน & Case Study' },
-          { id: 'experience', label: 'ประวัติ & ประสบการณ์' },
-          { id: 'contact', label: 'ติดต่อ / สัมภาษณ์' },
-        ],
-        ctaNav: 'นัดสัมภาษณ์',
-        footerContact: 'ติดต่อ / นัดสัมภาษณ์',
-        cmdPlaceholder: 'ค้นหาหน้า, โปรเจกต์ หรือคำสั่ง (เช่น เปลี่ยนภาษา)...',
-        heroBadge: 'เปิดรับโอกาสงานใหม่ · พร้อมสัมภาษณ์',
-        heroTitle: 'วิศวกรซอฟต์แวร์สาย Multi-Disciplinary ที่เชื่อม <span class="underline decoration-emerald-500/60 decoration-2 underline-offset-4">Automation</span>, <span class="underline decoration-amber-500/60 decoration-2 underline-offset-4">Cybersecurity</span> และ <span class="underline decoration-indigo-500/60 decoration-2 underline-offset-4">AI Tooling</span> เข้าด้วยกัน',
-        heroDesc: 'สวัสดีครับ ผม <strong>ธนเทพ พรมที (Tanatep Promtee / OkayOkay101)</strong> เน้นการทำงานแบบ <strong>T-Shaped</strong> — รอบรู้ภาพรวมตั้งแต่ Web, Data ไปจนถึง Infra เพื่อแก้ปัญหาได้ครบวงจร โดยมีแกนลึก 3 ด้านหลักที่พร้อมลงมือทำจริงและต่อยอดให้ทีมของคุณได้ทันที',
-        heroPrimaryCta: 'ทักนัดสัมภาษณ์ / คุยเรื่องงาน',
-        heroSecondaryCta: 'ดู Case Studies ทั้งหมด',
-        quickScanTitle: 'สรุปสำหรับ Recruiter & Hiring Manager',
-        quickScanItems: [
-          { label: 'บทบาทที่สนใจ', value: 'Automation / AI Tooling / AppSec / Full-Stack (เปิดกว้างคุยตามโจทย์ทีม)' },
-          { label: 'จุดแข็งหลัก', value: 'ลดงานซ้ำซ้อนด้วย AI & Automation พร้อมวางมาตรฐานความปลอดภัยตั้งแต่ระดับโค้ด' },
-          { label: 'รูปแบบการสื่อสาร', value: 'ไทย (เจ้าของภาษา) และ อังกฤษ (Technical & Documentation)' },
-          { label: 'GitHub', value: 'github.com/OkayOkay101 (15+ Public Repos)' },
-        ],
-        pillarsTitle: '3 แกนหลักความเชี่ยวชาญ (Deep Core Pillars)',
-        pillarsSubtitle: 'สลับมุมมองด้านล่างเพื่อดูทักษะและผลงานที่สอดคล้องกับตำแหน่งที่กำลังมองหา',
-        pillars: [
-          {
-            id: 'automation',
-            title: 'Automation & Workflow',
-            tag: 'ลดงานซ้ำ · เพิ่มความแม่นยำ',
-            desc: 'ออกแบบระบบอัตโนมัติ เชื่อมต่อข้อมูล Excel/PDF/API และสร้างเครื่องมือช่วยตรวจสอบข้อมูลทางธุรกิจและวิศวกรรม',
-            tools: ['Python', 'Streamlit', 'Power Automate Sim', 'GitHub Actions', 'Pandas'],
-            accent: 'emerald',
-          },
-          {
-            id: 'cybersecurity',
-            title: 'Cybersecurity & AppSec',
-            tag: 'Secure by Design · White-Box Lab',
-            desc: 'ตรวจสอบช่องโหว่เว็บแอปพลิเคชัน ทดสอบความปลอดภัยในสภาพแวดล้อม Docker Lab และวาง Security Hardening ในระดับโค้ด',
-            tools: ['Docker Compose Lab', 'PHP/MySQL Hardening', 'OWASP Top 10', 'White-Box Testing'],
-            accent: 'amber',
-          },
-          {
-            id: 'ai',
-            title: 'AI Tooling & Agents',
-            tag: 'LLM Workflows · MCP · Dev Tools',
-            desc: 'สร้าง Agent และเครื่องมือเชื่อมต่อ LLM (เช่น MCP Server, Auto-Dev Agents, Config Guards) เพื่อยกระดับความเร็วของทีมพัฒนา',
-            tools: ['AI Coding Agents', 'MCP Integrations', 'OpenRouter / LLMs', 'Pytest & CLI'],
-            accent: 'indigo',
-          },
-        ],
-        lensLabel: 'มุมมองสำหรับผู้คัดเลือก (Role Lens):',
-        lenses: [
-          { id: 'all', label: 'ภาพรวม (Polymath)' },
-          { id: 'automation', label: 'สาย Automation' },
-          { id: 'cybersecurity', label: 'สาย Cybersecurity' },
-          { id: 'ai', label: 'สาย AI Tooling' },
-        ],
-        featuredTitle: 'ผลงานเด่น & Case Studies',
-        featuredSubtitle: 'คัดสรรจาก Repository จริงบน GitHub พร้อมภาพ Mockup ตัวอย่าง (Placeholder สำหรับใส่ภาพจริงเพิ่มเติม)',
-        viewAllProjects: 'ดูผลงานทั้งหมด →',
-        readCaseStudy: 'อ่าน Case Study →',
-        viewGithub: 'ดูโค้ดบน GitHub',
-        skillsPageTitle: 'โครงสร้างทักษะแบบ T-Shaped',
-        skillsPageDesc: 'แกนนอนคือกว้างหลายด้านเพื่อสื่อสารและเชื่อมงานกับทุกทีมได้คล่อง แกนตั้งคือความลึก 3 เสาหลักที่ลงมือแก้โจทย์ซับซ้อนได้จริง',
-        breadthTitle: 'ความกว้างหลากหลายด้าน (Horizontal Breadth)',
-        breadthItems: [
-          { group: 'Web & Backend', items: ['HTML5 / Tailwind CSS', 'JavaScript / TypeScript', 'PHP 8.2 / Apache', 'Node.js / Vercel'] },
-          { group: 'Data & Analytics', items: ['Pandas & Data Cleaning', 'Plotly / Chart.js', 'Energy & TOU Modeling', 'PDF / Excel Parsing'] },
-          { group: 'Infra & DevOps', items: ['Docker & Compose', 'Git / GitHub Actions', 'Linux / Windows CLI', 'PWA & Offline Web'] },
-          { group: 'Working Style', items: ['Technical Documentation', 'Root-Cause Debugging', 'Bilingual TH/EN', 'Rapid Prototyping'] },
-        ],
-        chartTitle: 'แผนภาพสมดุลทักษะ (Skill Depth Radar)',
-        projectsPageTitle: 'ผลงานและ Case Studies',
-        projectsPageDesc: 'ตัวอย่างโปรเจกต์จริงจาก GitHub ที่สะท้อนการทำงานข้ามสายงานระหว่าง Automation, Security และ AI Tooling',
-        filterAll: 'ทั้งหมด',
-        backToProjects: '← กลับไปหน้ารวมผลงาน',
-        caseSections: {
-          problem: '1. โจทย์และปัญหา (Problem)',
-          approach: '2. แนวทางและสถาปัตยกรรม (Approach & Architecture)',
-          impact: '3. ผลลัพธ์และสิ่งที่ได้เรียนรู้ (Outcome & Key Takeaways)',
-          visualNote: 'พื้นที่ภาพประกอบ (Placeholder Visual — สามารถเปลี่ยนเป็น Screenshot หรือวิดีโอ Demo จริงได้)',
-        },
-        expPageTitle: 'ประวัติ ประสบการณ์ และใบรับรอง',
-        expPageNotice: 'ส่วนนี้จัดทำเป็นโครงร่าง Placeholder ตามที่ตกลงไว้ เพื่อรออัปเดตชื่อบริษัท ปีการศึกษา และไฟล์ Resume PDF จริงของคุณ',
-        expTimelineTitle: 'ประสบการณ์การทำงาน (Work Experience — Placeholder)',
-        eduTitle: 'การศึกษา & ใบรับรอง (Education & Certifications — Placeholder)',
-        resumeTitle: 'ดาวน์โหลด Resume / CV (Placeholder)',
-        resumeDesc: 'ปุ่มด้านล่างจำลองการดาวน์โหลดไฟล์ Resume 2 ภาษา (สามารถผูกกับไฟล์ PDF จริงได้ทันที)',
-        resumeBtnTh: 'ดาวน์โหลด Resume (TH) [Placeholder]',
-        resumeBtnEn: 'ดาวน์โหลด Resume (EN) [Placeholder]',
-        contactPageTitle: 'ติดต่อ & นัดสัมภาษณ์งาน',
-        contactPageDesc: 'หากคุณกำลังมองหาคนที่ปรับตัวไว มีทักษะครบเครื่องทั้ง Automation, Cybersecurity และ AI Tooling สามารถทักมาพูดคุยหรือนัดสัมภาษณ์ได้ทันทีครับ',
-        contactChannelsTitle: 'ช่องทางการติดต่อ (Placeholder สำหรับใส่ข้อมูลจริง)',
-        copyBtn: 'คัดลอก',
-        copiedMsg: 'คัดลอกเรียบร้อยแล้ว: ',
-        formTitle: 'ส่งข้อความนัดสัมภาษณ์ / สอบถามเบื้องต้น',
-        formName: 'ชื่อผู้ติดต่อ / บริษัท',
-        formEmail: 'อีเมลติดต่อกลับ',
-        formRole: 'ตำแหน่งหรือหัวข้อที่สนใจพูดคุย',
-        formMsg: 'รายละเอียดเพิ่มเติม / ช่วงเวลาที่สะดวกสัมภาษณ์',
-        formSubmit: 'ส่งข้อความ (ตัวอย่างการทำงาน)',
-        formSuccess: 'บันทึกข้อความตัวอย่างเรียบร้อย! (เมื่อขึ้นระบบจริง สามารถเชื่อมกับ Formspree หรือ Email API ได้ทันที)',
+        navProjects: 'ผลงาน GitHub',
+        navYoutube: 'YouTube',
+        navAbout: 'เกี่ยวกับ & ติดต่อ',
+        heroEyebrow: 'Developer · Game & AI Tool Builder · Creator',
+        heroTitle: 'สวัสดีครับ ผมธณาเทพ พรมที (OkayOkay101)',
+        heroDesc: 'นักพัฒนาสายเกม เว็บแอป และเครื่องมือ AI — หน้านี้รวบรวมผลงานซอฟต์แวร์ทั้งหมดจาก GitHub และวิดีโอแอนิเมชันจากช่อง YouTube ไว้ในที่เดียว แบบอ่านง่าย สบายตา',
+        ctaRepos: 'ดูผลงาน GitHub',
+        ctaYoutube: 'ดูช่อง YouTube',
+        reposTitle: 'ผลงานทั้งหมดบน GitHub',
+        reposSubtitle: 'รวมโปรเจกต์เกม เครื่องมือ AI เว็บแอป และสคริปต์วิเคราะห์ข้อมูล — ค้นหาหรือกรองตามหมวดหมู่ได้',
+        searchPlaceholder: 'ค้นหาโปรเจกต์...',
+        emptyRepos: 'ไม่พบโปรเจกต์ที่ตรงกับคำค้นหา',
+        ytTitle: 'ผลงานบน YouTube',
+        ytSubtitle: 'คลิปแอนิเมชันและคอนเทนต์จากช่อง YouTube ของผม — กดเพื่อรับชมในหน้านี้หรือเปิดดูบน YouTube ได้เลย',
+        ytVisitChannel: 'ไปที่ช่อง YouTube',
+        ytWatch: 'เล่นวิดีโอ',
+        aboutTitle: 'เกี่ยวกับ & ช่องทางติดต่อ',
+        aboutDesc: 'ชอบสร้างของที่ใช้งานได้จริง ตั้งแต่งานเกม 2D/WebGPU เครื่องมือ AI สำหรับนักพัฒนา ไปจนถึงเว็บแอปและระบบอัตโนมัติ',
+        stackLabel: 'เทคโนโลยีที่ใช้บ่อย',
+        ghCardDesc: 'ดูซอร์สโค้ดและรีโปทั้งหมด',
+        ytCardDesc: 'ดูคลิปทั้งหมดและติดตามช่อง',
+        cmdPlaceholder: 'ค้นหาโปรเจกต์, วิดีโอ หรือสลับภาษา...',
+        categories: [
+          { id: 'all', label: 'ทั้งหมด' },
+          { id: 'games', label: 'เกม & 3D' },
+          { id: 'ai', label: 'AI & Dev Tools' },
+          { id: 'web', label: 'เว็บ & แอป' },
+          { id: 'data', label: 'Data & Automation' },
+        ]
       },
       en: {
-        nav: [
-          { id: 'home', label: 'Home' },
-          { id: 'skills', label: 'Skills (T-Shape)' },
-          { id: 'projects', label: 'Projects & Case Studies' },
-          { id: 'experience', label: 'Experience' },
-          { id: 'contact', label: 'Contact / Interview' },
-        ],
-        ctaNav: 'Book Interview',
-        footerContact: 'Contact / Interview',
-        cmdPlaceholder: 'Search pages, projects, or commands (e.g. switch language)...',
-        heroBadge: 'Open to Opportunities · Available for Interviews',
-        heroTitle: 'Multi-Disciplinary Engineer bridging <span class="underline decoration-emerald-500/60 decoration-2 underline-offset-4">Automation</span>, <span class="underline decoration-amber-500/60 decoration-2 underline-offset-4">Cybersecurity</span>, and <span class="underline decoration-indigo-500/60 decoration-2 underline-offset-4">AI Tooling</span>',
-        heroDesc: 'Hi, I’m <strong>Tanatep Promtee (OkayOkay101)</strong>. I operate with a <strong>T-Shaped</strong> mindset — broad fluency across Web, Data, and Infrastructure, anchored by three deep technical pillars ready to deliver practical impact for your engineering team.',
-        heroPrimaryCta: 'Schedule an Interview',
-        heroSecondaryCta: 'Explore Case Studies',
-        quickScanTitle: 'Recruiter & Hiring Manager Quick Scan',
-        quickScanItems: [
-          { label: 'Target Roles', value: 'Automation / AI Tooling / AppSec / Full-Stack (Open to team fit)' },
-          { label: 'Core Value', value: 'Eliminates repetitive workflows with AI & Automation while building security-first code' },
-          { label: 'Languages', value: 'Thai (Native) & English (Technical & Documentation)' },
-          { label: 'GitHub', value: 'github.com/OkayOkay101 (15+ Public Repos)' },
-        ],
-        pillarsTitle: '3 Deep Core Pillars',
-        pillarsSubtitle: 'Switch the lens below to highlight skills and projects aligned with your open role.',
-        pillars: [
-          {
-            id: 'automation',
-            title: 'Automation & Workflow',
-            tag: 'Zero Repetitive Work · High Accuracy',
-            desc: 'Designs automated pipelines, reconciles Excel/PDF/API datasets, and builds internal auditing and engineering tools.',
-            tools: ['Python', 'Streamlit', 'Power Automate Sim', 'GitHub Actions', 'Pandas'],
-            accent: 'emerald',
-          },
-          {
-            id: 'cybersecurity',
-            title: 'Cybersecurity & AppSec',
-            tag: 'Secure by Design · White-Box Lab',
-            desc: 'Audits web application vulnerabilities, runs isolated Docker pentest labs, and implements code-level security hardening.',
-            tools: ['Docker Compose Lab', 'PHP/MySQL Hardening', 'OWASP Top 10', 'White-Box Testing'],
-            accent: 'amber',
-          },
-          {
-            id: 'ai',
-            title: 'AI Tooling & Agents',
-            tag: 'LLM Workflows · MCP · Dev Tools',
-            desc: 'Builds autonomous coding agents, MCP integrations, and developer guardrails that multiply team engineering velocity.',
-            tools: ['AI Coding Agents', 'MCP Integrations', 'OpenRouter / LLMs', 'Pytest & CLI'],
-            accent: 'indigo',
-          },
-        ],
-        lensLabel: 'Recruiter Lens:',
-        lenses: [
-          { id: 'all', label: 'All-Rounder (Polymath)' },
-          { id: 'automation', label: 'Automation Focus' },
-          { id: 'cybersecurity', label: 'Cybersecurity Focus' },
-          { id: 'ai', label: 'AI Tooling Focus' },
-        ],
-        featuredTitle: 'Featured Projects & Case Studies',
-        featuredSubtitle: 'Curated from real GitHub repositories with clean placeholder mockups ready for real screenshots.',
-        viewAllProjects: 'View all projects →',
-        readCaseStudy: 'Read Case Study →',
-        viewGithub: 'View on GitHub',
-        skillsPageTitle: 'T-Shaped Skill Architecture',
-        skillsPageDesc: 'Broad cross-functional literacy to collaborate across teams, paired with deep execution in three core technical domains.',
-        breadthTitle: 'Horizontal Breadth (Cross-Functional Skills)',
-        breadthItems: [
-          { group: 'Web & Backend', items: ['HTML5 / Tailwind CSS', 'JavaScript / TypeScript', 'PHP 8.2 / Apache', 'Node.js / Vercel'] },
-          { group: 'Data & Analytics', items: ['Pandas & Data Cleaning', 'Plotly / Chart.js', 'Energy & TOU Modeling', 'PDF / Excel Parsing'] },
-          { group: 'Infra & DevOps', items: ['Docker & Compose', 'Git / GitHub Actions', 'Linux / Windows CLI', 'PWA & Offline Web'] },
-          { group: 'Working Style', items: ['Technical Documentation', 'Root-Cause Debugging', 'Bilingual TH/EN', 'Rapid Prototyping'] },
-        ],
-        chartTitle: 'Skill Depth Radar',
-        projectsPageTitle: 'Projects & Case Studies',
-        projectsPageDesc: 'Real GitHub repositories demonstrating practical problem-solving across Automation, Cybersecurity, and AI Tooling.',
-        filterAll: 'All',
-        backToProjects: '← Back to Projects',
-        caseSections: {
-          problem: '1. Problem & Context',
-          approach: '2. Approach & Architecture',
-          impact: '3. Outcome & Key Takeaways',
-          visualNote: 'Placeholder Visual Frame — Ready to be replaced with real screenshots or demo recordings',
-        },
-        expPageTitle: 'Experience, Education & Resume',
-        expPageNotice: 'This section uses structured placeholders so you can easily plug in your actual work history, education, and Resume PDF.',
-        expTimelineTitle: 'Work Experience (Placeholder)',
-        eduTitle: 'Education & Certifications (Placeholder)',
-        resumeTitle: 'Download Resume / CV (Placeholder)',
-        resumeDesc: 'These buttons simulate bilingual resume downloads (ready to link to your actual PDF files).',
-        resumeBtnTh: 'Download Resume (TH) [Placeholder]',
-        resumeBtnEn: 'Download Resume (EN) [Placeholder]',
-        contactPageTitle: 'Contact & Interview Scheduling',
-        contactPageDesc: 'Looking for an adaptable engineer who bridges Automation, Cybersecurity, and AI Tooling? Reach out anytime to chat or schedule an interview.',
-        contactChannelsTitle: 'Contact Channels (Placeholders)',
-        copyBtn: 'Copy',
-        copiedMsg: 'Copied to clipboard: ',
-        formTitle: 'Send an Interview Request / Message',
-        formName: 'Your Name / Company',
-        formEmail: 'Reply Email',
-        formRole: 'Role or Topic',
-        formMsg: 'Message / Preferred Interview Time',
-        formSubmit: 'Send Message (Demo)',
-        formSuccess: 'Demo message captured! (Connect to Formspree or your email endpoint when deploying.)',
+        navProjects: 'GitHub Works',
+        navYoutube: 'YouTube',
+        navAbout: 'About & Contact',
+        heroEyebrow: 'Developer · Game & AI Tool Builder · Creator',
+        heroTitle: "Hi, I'm Tanatep Promtee (OkayOkay101)",
+        heroDesc: 'I build games, web apps, and AI developer tools. Here is a clean, easy-to-read showcase of my GitHub repositories and YouTube videos in one place.',
+        ctaRepos: 'Browse GitHub Works',
+        ctaYoutube: 'Watch on YouTube',
+        reposTitle: 'All GitHub Repositories',
+        reposSubtitle: 'Games, AI tooling, web apps, and data automation projects — filter by category or search below.',
+        searchPlaceholder: 'Search projects...',
+        emptyRepos: 'No repositories match your search.',
+        ytTitle: 'YouTube Channel',
+        ytSubtitle: 'Animations and videos from my YouTube channel — watch right here or open on YouTube.',
+        ytVisitChannel: 'Visit Channel',
+        ytWatch: 'Watch Video',
+        aboutTitle: 'About & Contact',
+        aboutDesc: 'I enjoy building practical software — from 2D & WebGPU games and AI coding tools to web apps and automation workflows.',
+        stackLabel: 'Core Stack',
+        ghCardDesc: 'Explore all source code & repos',
+        ytCardDesc: 'Watch all videos & subscribe',
+        cmdPlaceholder: 'Search projects, videos, or switch language...',
+        categories: [
+          { id: 'all', label: 'All' },
+          { id: 'games', label: 'Games & 3D' },
+          { id: 'ai', label: 'AI & Dev Tools' },
+          { id: 'web', label: 'Web & Apps' },
+          { id: 'data', label: 'Data & Automation' },
+        ]
       }
     };
 
-    const PROJECTS = [
+    const LANG_COLORS = {
+      Python: '#3572A5',
+      JavaScript: '#F1E05A',
+      TypeScript: '#3178C6',
+      HTML: '#E34C26',
+      Dart: '#00B4AB',
+      'Jupyter Notebook': '#DA5B0B',
+      Markdown: '#083FA1',
+    };
+
+    // Complete curated + fallback list of OkayOkay101 repositories
+    let REPOS = [
       {
-        id: 'auto-dev-crew-clean',
-        pillar: 'ai',
-        title: 'auto-dev-crew-clean',
-        repoUrl: 'https://github.com/OkayOkay101/auto-dev-crew-clean',
-        stack: ['Python', 'GitHub CLI', 'GitHub Actions', 'Playwright', 'Pytest'],
-        th: {
-          subtitle: 'AI Coding Agent ที่แปลง GitHub Issues ให้เป็น Pull Requests อัตโนมัติ',
-          summary: 'ระบบเอเจนต์อัตโนมัติที่ช่วยสแกน Repository ค้นหาจุดปรับปรุง และเปลี่ยน Issue ให้กลายเป็นโค้ดพร้อมทดสอบและเปิด PR ได้เอง',
-          problem: 'ทีมพัฒนาเสียเวลาจำนวนมากกับงานบำรุงรักษาโค้ด (Maintenance), การไล่แก้ Bug ย่อย และการตั้งค่า PR จาก Issue ที่มีโครงสร้างซ้ำ ๆ',
-          approach: 'ออกแบบ Pipeline ด้วย Python ร่วมกับ GitHub CLI และ Playwright/Pytest เพื่ออ่านบริบทจาก Issue สร้าง Branch แก้ไขโค้ด รันชุดทดสอบอัตโนมัติ และเปิด Pull Request พร้อมสรุปรายละเอียดให้มนุษย์ตรวจสอบ',
-          impact: 'ลดเวลาจาก Issue สู่ PR ที่พร้อมรีวิวได้อย่างมีนัยสำคัญ พร้อมมีชุด Test ตรวจสอบก่อนส่งงานทุกครั้ง',
-          mockupLabel: 'Agent Pipeline: Issue → Plan → Code → Pytest → PR',
-        },
-        en: {
-          subtitle: 'Local AI coding agent turning GitHub issues into tested Pull Requests',
-          summary: 'Autonomous engineering workflow that scans repositories for improvements, resolves issues, runs tests, and opens clean PRs.',
-          problem: 'Engineering teams spend excessive time on repetitive maintenance tasks, boilerplate fixes, and translating structured GitHub issues into initial PRs.',
-          approach: 'Built a Python-based agent orchestrator integrating GitHub CLI, GitHub Actions, Playwright, and Pytest to parse issues, branch safely, apply edits, verify tests, and submit review-ready PRs.',
-          impact: 'Accelerates issue-to-PR turnaround while enforcing automated test verification before human code review.',
-          mockupLabel: 'Agent Pipeline: Issue → Plan → Code → Pytest → PR',
-        }
+        name: 'atlantis',
+        category: 'games',
+        lang: 'JavaScript',
+        stars: 0,
+        url: 'https://github.com/OkayOkay101/atlantis',
+        th: 'เมืองแอตแลนติส 3 มิติแบบ Procedural ที่บินสำรวจได้บนเบราว์เซอร์ด้วย WebGPU ในไฟล์ HTML เดียวขนาด 95 KB',
+        en: 'A procedural Atlantis you can fly through in the browser using WebGPU — packed in a single 95 KB HTML file with no external assets.',
       },
       {
-        id: 'practice-portfolio-repo',
-        pillar: 'cybersecurity',
-        title: 'practice-portfolio-repo & Docker Pentest Lab',
-        repoUrl: 'https://github.com/OkayOkay101/practice-portfolio-repo',
-        stack: ['PHP 8.2', 'MariaDB', 'Docker Compose', 'JavaScript', 'Security Hardening'],
-        th: {
-          subtitle: 'คลังโปรเจกต์เว็บ 274 ชิ้นที่ผ่านการทำ Security Hardening และ Lab ทดสอบเจาะระบบ',
-          summary: 'รวมแบบฝึกหัดและโปรเจกต์ HTML, JavaScript และ PHP กว่า 274 ชิ้น พร้อมการยกระดับความปลอดภัยและจำลอง White-Box Pentest บน Docker Lab',
-          problem: 'โค้ดเว็บยุคเริ่มต้นมักมีช่องโหว่พื้นฐาน เช่น SQL Injection, XSS และการจัดการ Session ที่ไม่ปลอดภัย รวมถึงการทดสอบเจาะระบบบนโฮสต์สาธารณะอาจละเมิดเงื่อนไขผู้ให้บริการ',
-          approach: 'ทำการ Audit และ Hardening โค้ดทั้งชุด (เช่น Prepared Statements, Input Sanitization) ควบคู่กับการสร้าง Local Docker Compose Lab (PHP 8.2 Apache + MariaDB 10.11 + phpMyAdmin) สำหรับทดสอบ White-Box Pentesting อย่างถูกต้องตามจริยธรรม',
-          impact: 'ได้สภาพแวดล้อมทดสอบที่ปลอดภัย 100% และยกระดับมาตรฐานโค้ดเว็บให้ทนทานต่อช่องโหว่ OWASP Top 10',
-          mockupLabel: 'White-Box Lab: PHP 8.2 + MariaDB + Hardening Audit',
-        },
-        en: {
-          subtitle: '274 self-written web exercises & projects with security hardening and Docker lab',
-          summary: 'Comprehensive HTML, JS, and PHP codebase hardened against common vulnerabilities alongside an isolated Docker Compose pentesting lab.',
-          problem: 'Early web codebases often accumulate injection and XSS risks, while running live security tests on shared hosting violates provider Terms of Service.',
-          approach: 'Performed systematic security hardening across 274 modules and built an isolated local Docker Compose lab (PHP 8.2 Apache, MariaDB 10.11, phpMyAdmin) for ethical white-box penetration testing.',
-          impact: 'Established a repeatable, zero-risk local testing workflow and hardened legacy PHP/JS patterns against OWASP Top 10 vectors.',
-          mockupLabel: 'White-Box Lab: PHP 8.2 + MariaDB + Hardening Audit',
-        }
+        name: 'battlefight-ts',
+        category: 'games',
+        lang: 'TypeScript',
+        stars: 0,
+        url: 'https://github.com/OkayOkay101/battlefight-ts',
+        th: 'เกมต่อสู้ 2D Arena แบบ Deterministic รีเมคด้วย TypeScript, PixiJS และระบบจำลอง Headless',
+        en: 'Deterministic 2D arena combat game remake in TypeScript with PixiJS web client and headless simulation.',
       },
       {
-        id: 'meter-audit-and-pdf',
-        pillar: 'automation',
-        title: 'MeterAuditAndPDF & IoT Meter Workflow',
-        repoUrl: 'https://github.com/OkayOkay101/MeterAuditAndPDF',
-        stack: ['Python', 'Streamlit', 'Pandas', 'PDF Matching', 'Power Automate Sim'],
-        th: {
-          subtitle: 'ระบบตรวจสอบข้อมูลมิเตอร์ไฟฟ้า PEA และจับคู่ไฟล์ PDF อัตโนมัติ',
-          summary: 'เว็บแอป Streamlit สำหรับตรวจสอบความถูกต้องของสเปรดชีตมิเตอร์และจับคู่เรคคอร์ดกับไฟล์ PDF ภายในเครื่อง พร้อมตัวจำลอง Workflow อัตโนมัติ',
-          problem: 'การตรวจสอบข้อมูลมิเตอร์จำนวนมากจากไฟล์ Excel/CSV เทียบกับเอกสาร PDF แบบ Manual ใช้เวลานานและมีโอกาสเกิด Human Error สูง',
-          approach: 'พัฒนาเครื่องมือด้วย Python + Pandas + Streamlit เพื่อ Parse ตารางข้อมูล ตรวจสอบความผิดปกติ และจับคู่กับไฟล์ PDF ให้อัตโนมัติ เสริมด้วยโปรเจกต์ iot-meter-demo ที่จำลอง Flow การทำงานแบบ Power Automate',
-          impact: 'เปลี่ยนงานตรวจสอบเอกสารที่ใช้เวลาหลายชั่วโมงให้เสร็จภายในไม่กี่นาทีด้วยความแม่นยำระดับโปรแกรม',
-          mockupLabel: 'Audit Engine: CSV/Excel ↔ PDF Matcher + Workflow Sim',
-        },
-        en: {
-          subtitle: 'Automated PEA meter spreadsheet auditor & local PDF record matcher',
-          summary: 'Streamlit application that validates meter reading spreadsheets against local PDF files, paired with an animated Power Automate workflow simulation.',
-          problem: 'Manually cross-checking utility meter spreadsheets against hundreds of PDF records is slow and prone to human error.',
-          approach: 'Engineered a Python/Pandas/Streamlit auditing tool to parse, validate, and match records to PDFs automatically, complemented by iot-meter-demo for visualizing end-to-end Power Automate flows.',
-          impact: 'Turns hours of manual spreadsheet-to-PDF reconciliation into a fast, repeatable automated check.',
-          mockupLabel: 'Audit Engine: CSV/Excel ↔ PDF Matcher + Workflow Sim',
-        }
+        name: 'BattleFightLegacy',
+        category: 'games',
+        lang: 'JavaScript',
+        stars: 0,
+        url: 'https://github.com/OkayOkay101/BattleFightLegacy',
+        th: 'เกมต่อสู้ทีมมุมมอง Top-down บนเอนจิน Taro พร้อมบอท AI ยูนิต/อาวุธปรับแต่งได้ และตัวเล่นออฟไลน์บน Windows',
+        en: 'Top-down 2D team arena game on the Taro engine with AI bots, custom units and weapons, and an offline Windows build.',
       },
       {
-        id: 'data-electric-works',
-        pillar: 'automation',
-        title: 'DATAelectricWORKs',
-        repoUrl: 'https://github.com/OkayOkay101/DATAelectricWORKs',
-        stack: ['Python', 'Streamlit', 'Plotly', 'Time-of-Use (TOU)', 'Energy Analytics'],
-        th: {
-          subtitle: 'แพลตฟอร์มวิเคราะห์ Load Profile และจำลองค่าไฟฟ้า TOU อัตโนมัติ',
-          summary: 'เว็บแอปวิเคราะห์กราฟการใช้พลังงานไฟฟ้าและคำนวณเปรียบเทียบอัตราค่าไฟฟ้าแบบ Time-of-Use (TOU)',
-          problem: 'การประเมินความคุ้มค่าของอัตราค่าไฟ TOU ต้องคำนวณจากข้อมูล Load Profile รายช่วงเวลาที่มีความละเอียดสูงและซับซ้อน',
-          approach: 'สร้างระบบอัปโหลดและประมวลผล Load Profile ด้วย Python พร้อมกราฟ Interactive จาก Plotly เพื่อเปรียบเทียบต้นทุนและช่วง Peak/Off-Peak แบบ Real-time',
-          impact: 'ช่วยให้เห็นรูปแบบการใช้พลังงานและตัดสินใจวางแผนลดต้นทุนค่าไฟฟ้าได้อย่างชัดเจนด้วยข้อมูลจริง',
-          mockupLabel: 'Analytics Dashboard: Load Profile & TOU Cost Simulator',
-        },
-        en: {
-          subtitle: 'Electricity load profile analyzer & Time-of-Use (TOU) cost simulator',
-          summary: 'Interactive Streamlit web app for analyzing power load curves and simulating Time-of-Use electricity tariffs.',
-          problem: 'Evaluating Time-of-Use tariff savings requires granular interval calculations across complex electrical load profiles.',
-          approach: 'Built an automated Python + Plotly analytics pipeline that ingests load data and visualizes Peak vs. Off-Peak cost scenarios interactively.',
-          impact: 'Transforms raw meter interval data into clear, actionable energy cost comparisons.',
-          mockupLabel: 'Analytics Dashboard: Load Profile & TOU Cost Simulator',
-        }
+        name: 'auto-dev-crew-clean',
+        category: 'ai',
+        lang: 'Python',
+        stars: 0,
+        url: 'https://github.com/OkayOkay101/auto-dev-crew-clean',
+        th: 'AI Coding Agent แบบรันในเครื่อง ที่เปลี่ยน GitHub Issues เป็น Pull Requests และสแกนหาจุดปรับปรุงในรีโป',
+        en: 'Local AI coding agent that turns GitHub issues into pull requests and scans repositories for improvements.',
       },
       {
-        id: 'codex-config-guard',
-        pillar: 'ai',
-        title: 'codex-config-guard',
-        repoUrl: 'https://github.com/OkayOkay101/codex-config-guard',
-        stack: ['Python', 'PowerShell', 'TOML', 'CLI Guardrail', 'Windows'],
-        th: {
-          subtitle: 'เครื่องมือตรวจสอบ Syntax และกู้คืนไฟล์ Config สำหรับ AI Coding CLI อัตโนมัติ',
-          summary: 'ระบบ Guardrail บน Windows สำหรับตรวจสอบความถูกต้องของ config.toml และกู้คืนค่าที่ใช้งานได้อัตโนมัติเมื่อไฟล์เสียหาย',
-          problem: 'การปรับแต่งไฟล์ Config ของเครื่องมือ AI Coding บ่อยครั้งอาจทำให้ Syntax ผิดพลาดจน Agent ไม่สามารถรันงานต่อได้',
-          approach: 'พัฒนาสคริปต์ Python และ PowerShell ที่ตรวจสอบโครงสร้าง TOML ก่อนรันงาน พร้อมระบบ Backup และ Auto-restore ทันทีเมื่อตรวจพบข้อผิดพลาด',
-          impact: 'ป้องกัน Downtime ของ Dev Environment และช่วยให้เวิร์กโฟลว์การเขียนโค้ดร่วมกับ AI ราบรื่นต่อเนื่อง',
-          mockupLabel: 'Guardrail CLI: TOML Validator → Snapshot → Auto-Restore',
-        },
-        en: {
-          subtitle: 'Windows syntax guard and auto-restore utility for AI CLI configs',
-          summary: 'Automated TOML syntax validator and snapshot recovery tool preventing broken AI coding agent configurations.',
-          problem: 'Frequent edits to AI CLI configuration files can introduce subtle TOML syntax errors that break developer workflows.',
-          approach: 'Created a lightweight Python and PowerShell guard that validates syntax pre-flight and automatically restores the last known-good snapshot on failure.',
-          impact: 'Eliminates configuration-induced downtime in daily AI-assisted development.',
-          mockupLabel: 'Guardrail CLI: TOML Validator → Snapshot → Auto-Restore',
-        }
-      }
+        name: 'skill-library',
+        category: 'ai',
+        lang: 'Python',
+        stars: 0,
+        url: 'https://github.com/OkayOkay101/skill-library',
+        th: 'CLI และ MCP Server สำหรับค้นหาสกิลหลายภาษา (ไทย/อังกฤษ) ของ Coding Agents แบบออฟไลน์ในเครื่อง',
+        en: 'Local multilingual skill discovery CLI and MCP server for coding agents.',
+      },
+      {
+        name: 'skill-evolution-engine',
+        category: 'ai',
+        lang: 'Python',
+        stars: 0,
+        url: 'https://github.com/OkayOkay101/skill-evolution-engine',
+        th: 'ระบบ Meta-learning อัตโนมัติสำหรับค้นหา ตรวจสอบ ทดสอบ Benchmark และบีบอัด Agent Skills',
+        en: 'Autonomous meta-learning engine for discovering, auditing, benchmarking, and compressing agent skills.',
+      },
+      {
+        name: 'gemini-skills',
+        category: 'ai',
+        lang: 'Markdown',
+        stars: 0,
+        url: 'https://github.com/OkayOkay101/gemini-skills',
+        th: 'ชุด Skills สำหรับ Google Gemini เว็บ เพื่อทำงานร่วมกับ GitHub MCP Server',
+        en: 'Skills for Google Gemini web using the GitHub MCP Server connector.',
+      },
+      {
+        name: 'codex-config-guard',
+        category: 'ai',
+        lang: 'Python',
+        stars: 0,
+        url: 'https://github.com/OkayOkay101/codex-config-guard',
+        th: 'เครื่องมือตรวจสอบ Syntax และกู้คืนไฟล์ config.toml ของ Codex อัตโนมัติบน Windows',
+        en: 'Windows syntax guard and auto-restore for Codex config.toml.',
+      },
+      {
+        name: 'auto-dev-crew',
+        category: 'ai',
+        lang: 'Python',
+        stars: 0,
+        url: 'https://github.com/OkayOkay101/auto-dev-crew',
+        th: 'โปรเจกต์ AI Coding Agent รุ่นแรกสำหรับแปลง GitHub Issues เป็น Pull Requests อัตโนมัติ',
+        en: 'Local AI coding agent that turns GitHub issues into pull requests and scans repositories for improvements.',
+      },
+      {
+        name: 'flutter-portfolio',
+        category: 'web',
+        lang: 'Dart',
+        stars: 0,
+        url: 'https://github.com/OkayOkay101/flutter-portfolio',
+        th: 'รวมโปรเจกต์เรียน Flutter มาสร้างใหม่เป็นแอป Android ออฟไลน์แอปเดียว 23 หน้า รองรับทั้งไทยและอังกฤษ',
+        en: 'Coursework Flutter projects rebuilt as one offline Android app with 23 pages, in English and Thai.',
+      },
+      {
+        name: 'practice-portfolio-repo',
+        category: 'web',
+        lang: 'HTML',
+        stars: 0,
+        url: 'https://github.com/OkayOkay101/practice-portfolio-repo',
+        th: 'คลังแบบฝึกหัดและโปรเจกต์ HTML, JavaScript & PHP กว่า 274 ชิ้น พร้อมปรับปรุงความปลอดภัยของโค้ด',
+        en: 'Practice Portfolio (HTML, JavaScript & PHP) — 274 self-written exercises and projects, security hardened.',
+      },
+      {
+        name: 'MAXMUXSIX-ONLINEWEB',
+        category: 'web',
+        lang: 'JavaScript',
+        stars: 0,
+        url: 'https://github.com/OkayOkay101/MAXMUXSIX-ONLINEWEB',
+        th: 'เว็บเดโมร้านข้าวเหนียวปิ้งออนไลน์ มีระบบเมนู ตะกร้า สมาชิก และส่งอีเมลแจ้งคำสั่งซื้อ',
+        en: 'MAXMUXSIX Online Store demo: menu, cart, membership and order emails for a charcoal sticky-rice shop.',
+      },
+      {
+        name: 'cyberpunk-pomodoro',
+        category: 'web',
+        lang: 'Python',
+        stars: 1,
+        url: 'https://github.com/OkayOkay101/cyberpunk-pomodoro',
+        th: 'แอปจับเวลา Pomodoro สไตล์ Cyberpunk พร้อมซินธิไซเซอร์เสียง Ambient, บอร์ดงาน และรองรับ PWA ออฟไลน์',
+        en: 'Cyberpunk Focus: Pomodoro Station with Web Audio ambient synthesizer, task boards, and offline PWA support.',
+      },
+      {
+        name: 'super-hello-world',
+        category: 'web',
+        lang: 'HTML',
+        stars: 0,
+        url: 'https://github.com/OkayOkay101/super-hello-world',
+        th: 'เว็บแอป Hello World แบบ Interactive พร้อมเสียง Web Audio, ธีมสี, Confetti และรองรับ PWA ออฟไลน์',
+        en: 'Interactive Rainbow Hello World web app with Web Audio chimes, themes, confetti, and offline PWA support.',
+      },
+      {
+        name: 'DATAelectricWORKs',
+        category: 'data',
+        lang: 'Python',
+        stars: 0,
+        url: 'https://github.com/OkayOkay101/DATAelectricWORKs',
+        th: 'เว็บแอป Streamlit สำหรับวิเคราะห์ Load Profile ไฟฟ้า และจำลองค่าไฟฟ้าแบบ Time-of-Use (TOU)',
+        en: 'Analyze electricity load profiles and simulate Time-of-Use (TOU) electricity costs in a Streamlit web app.',
+      },
+      {
+        name: 'MeterAuditAndPDF',
+        category: 'data',
+        lang: 'Python',
+        stars: 0,
+        url: 'https://github.com/OkayOkay101/MeterAuditAndPDF',
+        th: 'แอป Streamlit ช่วยตรวจสอบไฟล์สเปรดชีตอ่านหน่วยมิเตอร์ PEA และจับคู่ข้อมูลกับไฟล์ PDF ในเครื่อง',
+        en: 'Streamlit app for auditing PEA meter reading spreadsheets and matching records to local PDF files.',
+      },
+      {
+        name: 'MeterErrorCalc',
+        category: 'data',
+        lang: 'Python',
+        stars: 0,
+        url: 'https://github.com/OkayOkay101/MeterErrorCalc',
+        th: 'เครื่องคำนวณเปอร์เซ็นต์ความคลาดเคลื่อนของมิเตอร์ไฟฟ้า 3 อัตรา เปรียบเทียบก่อนและหลังแก้ไขบน Streamlit',
+        en: 'Streamlit calculator for meter percentage error comparing before-fix and after-fix three-rate power measurements.',
+      },
+      {
+        name: 'iot-meter-demo',
+        category: 'data',
+        lang: 'HTML',
+        stars: 0,
+        url: 'https://github.com/OkayOkay101/iot-meter-demo',
+        th: 'เว็บจำลองการทำงานของ Power Automate Workflow แบบมีแอนิเมชัน รองรับทั้งภาษาไทยและอังกฤษ',
+        en: 'Animated, self-playing simulation of a Power Automate workflow with sample data in Thai and English.',
+      },
+      {
+        name: 'DATA-SCI-PRACTICE',
+        category: 'data',
+        lang: 'Jupyter Notebook',
+        stars: 0,
+        url: 'https://github.com/OkayOkay101/DATA-SCI-PRACTICE',
+        th: 'สมุดบันทึกฝึกทำ Data Science ทำนายพฤติกรรมติดสมาร์ตโฟนด้วยอัลกอริทึม KNN',
+        en: 'Data science practice notebook predicting smartphone addiction with KNN, saved as a learning time capsule.',
+      },
     ];
 
-    const PLACEHOLDER_EXPERIENCE = {
-      th: [
-        {
-          period: '2024 – ปัจจุบัน [Placeholder]',
-          role: 'ตำแหน่งงานปัจจุบัน / Freelance / Independent Builder',
-          org: '[ระบุชื่อบริษัท หรือ องค์กรของคุณ]',
-          bullets: [
-            '[ตัวอย่าง] พัฒนาระบบ Automation ด้วย Python และ Streamlit เพื่อลดเวลาทำงานเอกสารและตรวจสอบข้อมูล',
-            '[ตัวอย่าง] ดูแลความปลอดภัยของเว็บแอปพลิเคชันและสร้าง AI Tooling ช่วยทีมพัฒนา',
-          ],
-        },
-        {
-          period: '2022 – 2024 [Placeholder]',
-          role: 'ตำแหน่งงานก่อนหน้า / โครงการสหกิจศึกษา',
-          org: '[ระบุชื่อบริษัท หรือ สถานประกอบการ]',
-          bullets: [
-            '[ตัวอย่าง] พัฒนาและบำรุงรักษาระบบเว็บ Full-Stack (HTML, JS, PHP, SQL)',
-            '[ตัวอย่าง] ประสานงานข้ามทีมและจัดทำคู่มือทางเทคนิค',
-          ],
-        },
-      ],
-      en: [
-        {
-          period: '2024 – Present [Placeholder]',
-          role: 'Current Role / Independent Developer',
-          org: '[Your Company or Organization Name]',
-          bullets: [
-            '[Sample] Built Python & Streamlit automation pipelines to streamline auditing and data workflows.',
-            '[Sample] Implemented application security hardening and custom AI developer tooling.',
-          ],
-        },
-        {
-          period: '2022 – 2024 [Placeholder]',
-          role: 'Previous Role / Internship',
-          org: '[Previous Company Name]',
-          bullets: [
-            '[Sample] Developed and maintained full-stack web applications (HTML, JS, PHP, SQL).',
-            '[Sample] Collaborated cross-functionally and authored technical documentation.',
-          ],
-        },
-      ]
-    };
+    // Real videos from @OkayOkay101-Dev (independent from GitHub repos)
+    const VIDEOS = [
+      {
+        id: '9iG6EhHKn3g',
+        title: 'No One Walks My Ground: Gavin Strikes Back | Battle! Fight!',
+        published: '2026-11-23',
+        type: 'Shorts',
+        url: 'https://www.youtube.com/shorts/9iG6EhHKn3g',
+      },
+      {
+        id: '5yGAbhWYHvk',
+        title: 'Battle! Fight! Ep 1 | Gavin vs Nadia: "No One Walks My Ground and Lives"',
+        published: '2026-11-15',
+        type: 'Video',
+        url: 'https://www.youtube.com/watch?v=5yGAbhWYHvk',
+      },
+      {
+        id: 'FlTKe3x_6dk',
+        title: 'Battle! Fight! Spin-off | The Last Arena — Archmage vs Alchemist',
+        published: '2026-10-18',
+        type: 'Video',
+        url: 'https://www.youtube.com/watch?v=FlTKe3x_6dk',
+      },
+    ];
 
-    const PLACEHOLDER_EDU = {
-      th: [
-        { title: 'ปริญญาตรี / สาขาวิชา [Placeholder]', sub: '[ชื่อมหาวิทยาลัย] · [ปีที่จบการศึกษา]' },
-        { title: 'ใบรับรอง / การอบรม [Placeholder]', sub: 'เช่น CompTIA Security+ / Google Cybersecurity / AWS Cloud (ใส่รายการจริงของคุณ)' },
-      ],
-      en: [
-        { title: 'Bachelor’s Degree in [Your Major — Placeholder]', sub: '[University Name] · [Graduation Year]' },
-        { title: 'Certifications & Training [Placeholder]', sub: 'e.g., CompTIA Security+ / Google Cybersecurity / AWS (replace with yours)' },
-      ]
-    };
-
-    function t() {
-      return COPY[STATE.lang];
+    function categorizeRepo(repo) {
+      const n = (repo.name + ' ' + (repo.description || '')).toLowerCase();
+      if (n.includes('battlefight') || n.includes('atlantis') || n.includes('game')) return 'games';
+      if (n.includes('agent') || n.includes('skill') || n.includes('codex') || n.includes('gemini')) return 'ai';
+      if (n.includes('meter') || n.includes('electric') || n.includes('data-sci')) return 'data';
+      return 'web';
     }
 
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = msg;
-      toast.classList.remove('hidden');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
-    }
+    async function syncGitHubRepos() {
+      const statusEl = document.getElementById('repo-sync-status');
+      try {
+        const res = await fetch('https://api.github.com/users/OkayOkay101/repos?per_page=100&sort=updated');
+        if (!res.ok) return;
+        const data = await res.json();
+        const existingMap = new Map(REPOS.map(r => [r.name.toLowerCase(), r]));
+        const merged = [];
 
-    function copyText(text) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => {
-          showToast(t().copiedMsg + text);
-        }).catch(() => fallbackCopy(text));
-      } else {
-        fallbackCopy(text);
-      }
-    }
-
-    function fallbackCopy(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch (e) {}
-      document.body.removeChild(ta);
-      showToast(t().copiedMsg + text);
-    }
-
-    function navigate(page, caseId = null) {
-      STATE.page = page;
-      STATE.caseId = caseId;
-      const hash = caseId ? `#/case-study/${caseId}` : `#/${page}`;
-      if (window.location.hash !== hash) {
-        history.replaceState(null, '', hash);
-      }
-      document.getElementById('mobile-nav').classList.add('hidden');
-      render();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function syncHash() {
-      const h = window.location.hash.replace(/^#\/?/, '');
-      if (!h) return;
-      if (h.startsWith('case-study/')) {
-        const id = h.replace('case-study/', '');
-        if (PROJECTS.some(p => p.id === id)) {
-          STATE.page = 'case-study';
-          STATE.caseId = id;
-          return;
+        for (const item of data) {
+          if (item.name === 'OkayOkay101' || item.name === 'okayokay101.github.io') continue;
+          const prev = existingMap.get(item.name.toLowerCase());
+          if (prev) {
+            merged.push({
+              ...prev,
+              stars: item.stargazers_count ?? prev.stars,
+              lang: item.language || prev.lang,
+              url: item.html_url || prev.url,
+            });
+          } else {
+            merged.push({
+              name: item.name,
+              category: categorizeRepo(item),
+              lang: item.language || 'Code',
+              stars: item.stargazers_count || 0,
+              url: item.html_url,
+              th: item.description || 'โปรเจกต์บน GitHub',
+              en: item.description || 'GitHub repository',
+            });
+          }
         }
+
+        if (merged.length > 0) {
+          REPOS = merged;
+          document.getElementById('repo-count-pill').textContent = REPOS.length;
+          renderRepos();
+        }
+        statusEl.textContent = `GitHub API · ${REPOS.length} repos`;
+      } catch {
+        statusEl.textContent = `${REPOS.length} repos`;
       }
-      if (['home', 'skills', 'projects', 'experience', 'contact'].includes(h)) {
-        STATE.page = h;
-        STATE.caseId = null;
+    }
+
+    function renderFilters() {
+      const c = COPY[STATE.lang];
+      const container = document.getElementById('repo-filters');
+      container.innerHTML = c.categories.map(cat => {
+        const active = STATE.category === cat.id;
+        return `
+          <button type="button" role="tab" aria-selected="${active}" data-cat="${cat.id}"
+            class="px-3.5 py-2 rounded-xl text-sm font-medium border transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink ${
+              active ? 'bg-ink text-white border-ink' : 'bg-white text-muted border-line hover:text-ink hover:border-slate-300'
+            }">
+            ${cat.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderRepos() {
+      const c = COPY[STATE.lang];
+      const q = STATE.search.trim().toLowerCase();
+      const filtered = REPOS.filter(r => {
+        const matchCat = STATE.category === 'all' || r.category === STATE.category;
+        const desc = (STATE.lang === 'th' ? r.th : r.en).toLowerCase();
+        const matchQ = !q || r.name.toLowerCase().includes(q) || desc.includes(q) || (r.lang || '').toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const grid = document.getElementById('repo-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="md:col-span-2 card-surface rounded-2xl p-10 text-center text-muted text-base">${c.emptyRepos}</div>`;
+        return;
       }
+
+      grid.innerHTML = filtered.map(r => {
+        const dotColor = LANG_COLORS[r.lang] || '#64748B';
+        const desc = STATE.lang === 'th' ? r.th : r.en;
+        return `
+          <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="card-surface rounded-2xl p-6 flex flex-col justify-between gap-4 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+            <div class="space-y-2.5">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-ink group-hover:underline decoration-slate-400 underline-offset-4 break-all">${r.name}</h3>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-muted group-hover:text-ink shrink-0 mt-1"></i>
+              </div>
+              <p class="text-sm sm:text-[15px] text-body leading-relaxed line-clamp-2">${desc}</p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-line text-xs font-mono text-muted">
+              <span class="inline-flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${dotColor};"></span>
+                <span>${r.lang || 'Code'}</span>
+              </span>
+              ${r.stars > 0 ? `<span class="inline-flex items-center gap-1"><i data-lucide="star" class="w-3.5 h-3.5 text-amber-500"></i> ${r.stars}</span>` : `<span>GitHub</span>`}
+            </div>
+          </a>
+        `;
+      }).join('');
+
+      if (typeof lucide !== 'undefined') lucide.createIcons();
     }
 
-    function badgeClasses(accent) {
-      if (accent === 'emerald') return 'bg-emerald-50 text-emerald-800 border-emerald-200';
-      if (accent === 'amber') return 'bg-amber-50 text-amber-800 border-amber-200';
-      return 'bg-indigo-50 text-indigo-800 border-indigo-200';
-    }
-
-    function pillarAccent(pillar) {
-      if (pillar === 'automation') return 'emerald';
-      if (pillar === 'cybersecurity') return 'amber';
-      return 'indigo';
-    }
-
-    function pillarLabel(pillar) {
-      if (pillar === 'automation') return 'Automation';
-      if (pillar === 'cybersecurity') return 'Cybersecurity';
-      return 'AI Tooling';
-    }
-
-    function renderNav() {
-      const c = t();
-      const desktopNav = document.getElementById('desktop-nav');
-      const mobileNav = document.getElementById('mobile-nav');
-      const activeId = STATE.page === 'case-study' ? 'projects' : STATE.page;
-
-      desktopNav.innerHTML = c.nav.map(item => `
-        <button type="button" data-nav="${item.id}" class="px-3 py-1.5 rounded-lg text-xs font-medium transition ${activeId === item.id ? 'bg-ink text-white' : 'text-muted hover:text-ink hover:bg-slate-100'}">
-          ${item.label}
-        </button>
+    function renderVideos() {
+      const c = COPY[STATE.lang];
+      const grid = document.getElementById('yt-grid');
+      grid.innerHTML = VIDEOS.map(v => `
+        <article class="card-surface rounded-2xl overflow-hidden flex flex-col justify-between">
+          <button type="button" data-video-id="${v.id}" class="text-left group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+            <div class="relative aspect-video bg-slate-100 overflow-hidden border-b border-line">
+              <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="${v.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300" />
+              <div class="absolute inset-0 bg-slate-900/15 group-hover:bg-slate-900/30 transition flex items-center justify-center">
+                <span class="w-12 h-12 rounded-full bg-white/95 text-ink shadow-md flex items-center justify-center group-hover:scale-105 transition">
+                  <i data-lucide="play" class="w-5 h-5 fill-current ml-0.5"></i>
+                </span>
+              </div>
+              <span class="absolute top-3 left-3 text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-white/95 text-ink border border-line">${v.type}</span>
+            </div>
+            <div class="p-5 space-y-2">
+              <h3 class="text-base font-bold text-ink leading-snug line-clamp-2 group-hover:underline decoration-slate-400 underline-offset-4">${v.title}</h3>
+              <div class="text-xs font-mono text-muted">${v.published}</div>
+            </div>
+          </button>
+          <div class="px-5 pb-5 pt-0 flex items-center justify-between text-xs font-medium">
+            <button type="button" data-video-id="${v.id}" class="text-ink hover:underline inline-flex items-center gap-1.5">
+              <i data-lucide="play-circle" class="w-3.5 h-3.5 text-rose-600"></i> ${c.ytWatch}
+            </button>
+            <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="text-muted hover:text-ink font-mono">YouTube ↗</a>
+          </div>
+        </article>
       `).join('');
 
-      mobileNav.innerHTML = c.nav.map(item => `
-        <button type="button" data-nav="${item.id}" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition ${activeId === item.id ? 'bg-ink text-white' : 'text-muted hover:bg-slate-100'}">
-          ${item.label}
-        </button>
-      `).join('');
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
 
-      document.getElementById('nav-cta-label').textContent = c.ctaNav;
-      document.getElementById('footer-contact-btn').textContent = c.footerContact;
+    function applyLanguage() {
+      const c = COPY[STATE.lang];
+      document.documentElement.lang = STATE.lang;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (key === 'ctaRepos') {
+          el.innerHTML = `${c.ctaRepos} (<span id="repo-count-pill">${REPOS.length}</span>)`;
+        } else if (c[key]) {
+          el.textContent = c[key];
+        }
+      });
+
+      document.getElementById('repo-search').placeholder = c.searchPlaceholder;
+      document.getElementById('cmd-input').placeholder = c.cmdPlaceholder;
 
       const thBtn = document.getElementById('lang-th');
       const enBtn = document.getElementById('lang-en');
       if (STATE.lang === 'th') {
-        thBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-md bg-ink text-white transition';
-        enBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-md text-muted hover:text-ink transition';
+        thBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-md bg-ink text-white transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink';
+        enBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-md text-muted hover:text-ink transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink';
       } else {
-        enBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-md bg-ink text-white transition';
-        thBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-md text-muted hover:text-ink transition';
+        enBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-md bg-ink text-white transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink';
+        thBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-md text-muted hover:text-ink transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink';
       }
+
+      renderFilters();
+      renderRepos();
+      renderVideos();
     }
 
-    function renderProjectCard(proj) {
-      const c = t();
-      const pText = proj[STATE.lang];
-      const accent = pillarAccent(proj.pillar);
-      return `
-        <article class="card-surface rounded-2xl overflow-hidden flex flex-col">
-          <!-- Placeholder Screenshot Frame -->
-          <div class="h-40 placeholder-grid bg-slate-50 border-b border-line p-4 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded-full border ${badgeClasses(accent)}">${pillarLabel(proj.pillar)}</span>
-              <span class="text-[10px] font-mono text-slate-400 bg-white/90 px-2 py-0.5 rounded border border-line">Placeholder Preview</span>
-            </div>
-            <div class="bg-white/95 border border-line rounded-xl px-3 py-2 shadow-xs">
-              <div class="text-[11px] font-mono text-slate-500 truncate">${pText.mockupLabel}</div>
-            </div>
-          </div>
-          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
-            <div>
-              <h3 class="text-base font-semibold text-ink">${proj.title}</h3>
-              <p class="text-xs font-medium text-slate-600 mt-1">${pText.subtitle}</p>
-              <p class="text-sm text-muted mt-2.5 leading-relaxed">${pText.summary}</p>
-              <div class="flex flex-wrap gap-1.5 mt-3">
-                ${proj.stack.map(s => `<span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-700">${s}</span>`).join('')}
-              </div>
-            </div>
-            <div class="pt-3 border-t border-line flex items-center justify-between gap-2">
-              <button type="button" data-case="${proj.id}" class="text-xs font-semibold text-ink hover:underline">
-                ${c.readCaseStudy}
-              </button>
-              <a href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-muted hover:text-ink inline-flex items-center gap-1">
-                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> GitHub
-              </a>
-            </div>
-          </div>
-        </article>
-      `;
+    function openVideoModal(videoId) {
+      const v = VIDEOS.find(x => x.id === videoId);
+      if (!v) return;
+      document.getElementById('video-modal-title').textContent = v.title;
+      document.getElementById('video-modal-yt-link').href = v.url;
+      document.getElementById('video-modal-iframe').src = `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1`;
+      document.getElementById('video-modal').classList.remove('hidden');
+      if (typeof lucide !== 'undefined') lucide.createIcons();
     }
 
-    function renderHome() {
-      const c = t();
-      const filteredProjects = STATE.lens === 'all'
-        ? PROJECTS.slice(0, 3)
-        : PROJECTS.filter(p => p.pillar === STATE.lens);
-
-      return `
-        <div class="space-y-14 fade-in">
-          <!-- Hero -->
-          <section class="grid lg:grid-cols-12 gap-8 items-start">
-            <div class="lg:col-span-8 space-y-5">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span>${c.heroBadge}</span>
-              </div>
-              <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-ink leading-snug">
-                ${c.heroTitle}
-              </h1>
-              <p class="text-sm sm:text-base text-muted leading-relaxed max-w-2xl">
-                ${c.heroDesc}
-              </p>
-              <div class="flex flex-wrap items-center gap-3 pt-1">
-                <button type="button" data-nav="contact" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-ink text-white text-sm font-medium hover:bg-slate-800 transition">
-                  <i data-lucide="message-square" class="w-4 h-4"></i>
-                  <span>${c.heroPrimaryCta}</span>
-                </button>
-                <button type="button" data-nav="projects" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-line text-ink text-sm font-medium hover:bg-slate-50 transition">
-                  <i data-lucide="folder-git-2" class="w-4 h-4"></i>
-                  <span>${c.heroSecondaryCta}</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Recruiter Quick Scan Card -->
-            <aside class="lg:col-span-4 card-surface rounded-2xl p-5 space-y-4">
-              <div class="flex items-center justify-between border-b border-line pb-3">
-                <span class="text-xs font-semibold uppercase tracking-wider text-muted">${c.quickScanTitle}</span>
-                <i data-lucide="user-check" class="w-4 h-4 text-ink"></i>
-              </div>
-              <dl class="space-y-3 text-xs">
-                ${c.quickScanItems.map(item => `
-                  <div>
-                    <dt class="font-semibold text-ink">${item.label}</dt>
-                    <dd class="text-muted mt-0.5 leading-relaxed">${item.value}</dd>
-                  </div>
-                `).join('')}
-              </dl>
-            </aside>
-          </section>
-
-          <!-- 3 Core Pillars + Role Lens -->
-          <section class="space-y-5">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <div>
-                <h2 class="text-xl sm:text-2xl font-bold text-ink">${c.pillarsTitle}</h2>
-                <p class="text-sm text-muted mt-1">${c.pillarsSubtitle}</p>
-              </div>
-              <div class="flex flex-wrap items-center gap-1.5">
-                ${c.lenses.map(l => `
-                  <button type="button" data-lens="${l.id}" class="px-3 py-1.5 rounded-lg text-xs font-medium border transition ${STATE.lens === l.id ? 'bg-ink text-white border-ink' : 'bg-white text-muted border-line hover:text-ink'}">
-                    ${l.label}
-                  </button>
-                `).join('')}
-              </div>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-5">
-              ${c.pillars.map(p => {
-                const isDimmed = STATE.lens !== 'all' && STATE.lens !== p.id;
-                return `
-                  <div class="card-surface rounded-2xl p-5 flex flex-col justify-between transition ${isDimmed ? 'opacity-45' : 'ring-1 ring-slate-900/5'}">
-                    <div>
-                      <span class="inline-block text-[11px] font-mono px-2.5 py-0.5 rounded-full border ${badgeClasses(p.accent)}">${p.tag}</span>
-                      <h3 class="text-lg font-semibold text-ink mt-3">${p.title}</h3>
-                      <p class="text-sm text-muted mt-2 leading-relaxed">${p.desc}</p>
-                    </div>
-                    <div class="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-line">
-                      ${p.tools.map(tool => `<span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-700">${tool}</span>`).join('')}
-                    </div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          </section>
-
-          <!-- Featured Case Studies -->
-          <section class="space-y-5">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-              <div>
-                <h2 class="text-xl sm:text-2xl font-bold text-ink">${c.featuredTitle}</h2>
-                <p class="text-sm text-muted mt-1">${c.featuredSubtitle}</p>
-              </div>
-              <button type="button" data-nav="projects" class="text-sm font-semibold text-ink hover:underline shrink-0">
-                ${c.viewAllProjects}
-              </button>
-            </div>
-            <div class="grid md:grid-cols-3 gap-5">
-              ${filteredProjects.map(renderProjectCard).join('')}
-            </div>
-          </section>
-        </div>
-      `;
-    }
-
-    function renderSkills() {
-      const c = t();
-      return `
-        <div class="space-y-10 fade-in">
-          <div class="max-w-2xl">
-            <h1 class="text-2xl sm:text-3xl font-bold text-ink">${c.skillsPageTitle}</h1>
-            <p class="text-sm sm:text-base text-muted mt-2 leading-relaxed">${c.skillsPageDesc}</p>
-          </div>
-
-          <div class="grid lg:grid-cols-12 gap-6 items-start">
-            <!-- Chart -->
-            <div class="lg:col-span-5 card-surface rounded-2xl p-5">
-              <h2 class="text-sm font-semibold text-ink mb-4">${c.chartTitle}</h2>
-              <div class="relative h-72">
-                <canvas id="skills-radar"></canvas>
-              </div>
-            </div>
-
-            <!-- Horizontal Breadth -->
-            <div class="lg:col-span-7 card-surface rounded-2xl p-5 space-y-4">
-              <h2 class="text-sm font-semibold text-ink">${c.breadthTitle}</h2>
-              <div class="grid sm:grid-cols-2 gap-4">
-                ${c.breadthItems.map(b => `
-                  <div class="p-4 rounded-xl bg-slate-50 border border-line">
-                    <div class="text-xs font-semibold text-ink uppercase tracking-wider">${b.group}</div>
-                    <ul class="mt-2.5 space-y-1.5 text-sm text-muted">
-                      ${b.items.map(i => `<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>${i}</li>`).join('')}
-                    </ul>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-          </div>
-
-          <!-- Deep Pillars -->
-          <div class="grid md:grid-cols-3 gap-5">
-            ${c.pillars.map(p => `
-              <div class="card-surface rounded-2xl p-5">
-                <span class="inline-block text-[11px] font-mono px-2.5 py-0.5 rounded-full border ${badgeClasses(p.accent)}">${p.tag}</span>
-                <h3 class="text-lg font-semibold text-ink mt-3">${p.title}</h3>
-                <p class="text-sm text-muted mt-2 leading-relaxed">${p.desc}</p>
-                <div class="flex flex-wrap gap-1.5 mt-4">
-                  ${p.tools.map(tool => `<span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-700">${tool}</span>`).join('')}
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    function renderProjects() {
-      const c = t();
-      const filters = [
-        { id: 'all', label: c.filterAll },
-        { id: 'automation', label: 'Automation' },
-        { id: 'cybersecurity', label: 'Cybersecurity' },
-        { id: 'ai', label: 'AI Tooling' },
-      ];
-      const list = STATE.projectFilter === 'all'
-        ? PROJECTS
-        : PROJECTS.filter(p => p.pillar === STATE.projectFilter);
-
-      return `
-        <div class="space-y-8 fade-in">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div class="max-w-2xl">
-              <h1 class="text-2xl sm:text-3xl font-bold text-ink">${c.projectsPageTitle}</h1>
-              <p class="text-sm sm:text-base text-muted mt-2">${c.projectsPageDesc}</p>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-              ${filters.map(f => `
-                <button type="button" data-filter="${f.id}" class="px-3 py-1.5 rounded-lg text-xs font-medium border transition ${STATE.projectFilter === f.id ? 'bg-ink text-white border-ink' : 'bg-white text-muted border-line hover:text-ink'}">
-                  ${f.label}
-                </button>
-              `).join('')}
-            </div>
-          </div>
-
-          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-            ${list.map(renderProjectCard).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    function renderCaseStudy() {
-      const c = t();
-      const proj = PROJECTS.find(p => p.id === STATE.caseId) || PROJECTS[0];
-      const pText = proj[STATE.lang];
-      const accent = pillarAccent(proj.pillar);
-
-      return `
-        <div class="max-w-3xl mx-auto space-y-8 fade-in">
-          <button type="button" data-nav="projects" class="text-xs font-semibold text-muted hover:text-ink inline-flex items-center gap-1">
-            ${c.backToProjects}
-          </button>
-
-          <header class="space-y-4">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="text-xs font-mono px-2.5 py-0.5 rounded-full border ${badgeClasses(accent)}">${pillarLabel(proj.pillar)}</span>
-              ${proj.stack.map(s => `<span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-700">${s}</span>`).join('')}
-            </div>
-            <h1 class="text-2xl sm:text-3xl font-bold text-ink">${proj.title}</h1>
-            <p class="text-base text-muted">${pText.subtitle}</p>
-            <div class="pt-1">
-              <a href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-ink text-white text-xs font-medium hover:bg-slate-800 transition">
-                <i data-lucide="github" class="w-4 h-4"></i>
-                <span>${c.viewGithub}</span>
-              </a>
-            </div>
-          </header>
-
-          <!-- Placeholder Visual Area -->
-          <div class="card-surface rounded-2xl p-6 placeholder-grid bg-slate-50 space-y-3">
-            <div class="flex items-center justify-between text-xs font-mono text-slate-500">
-              <span>${pText.mockupLabel}</span>
-              <span class="px-2 py-0.5 rounded bg-white border border-line">Placeholder</span>
-            </div>
-            <div class="bg-white border border-line rounded-xl p-6 text-center text-xs text-muted">
-              ${c.caseSections.visualNote}
-            </div>
-          </div>
-
-          <!-- Case Study Narrative -->
-          <div class="space-y-5">
-            <section class="card-surface rounded-2xl p-6 space-y-2">
-              <h2 class="text-base font-semibold text-ink">${c.caseSections.problem}</h2>
-              <p class="text-sm text-muted leading-relaxed">${pText.problem}</p>
-            </section>
-            <section class="card-surface rounded-2xl p-6 space-y-2">
-              <h2 class="text-base font-semibold text-ink">${c.caseSections.approach}</h2>
-              <p class="text-sm text-muted leading-relaxed">${pText.approach}</p>
-            </section>
-            <section class="card-surface rounded-2xl p-6 space-y-2">
-              <h2 class="text-base font-semibold text-ink">${c.caseSections.impact}</h2>
-              <p class="text-sm text-muted leading-relaxed">${pText.impact}</p>
-            </section>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderExperience() {
-      const c = t();
-      const exps = PLACEHOLDER_EXPERIENCE[STATE.lang];
-      const edus = PLACEHOLDER_EDU[STATE.lang];
-
-      return `
-        <div class="max-w-4xl space-y-8 fade-in">
-          <div>
-            <h1 class="text-2xl sm:text-3xl font-bold text-ink">${c.expPageTitle}</h1>
-            <div class="mt-3 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm flex items-start gap-2.5">
-              <i data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5"></i>
-              <span>${c.expPageNotice}</span>
-            </div>
-          </div>
-
-          <section class="space-y-4">
-            <h2 class="text-lg font-semibold text-ink">${c.expTimelineTitle}</h2>
-            <div class="space-y-4">
-              ${exps.map(e => `
-                <div class="card-surface rounded-2xl p-5 space-y-2">
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h3 class="text-base font-semibold text-ink">${e.role}</h3>
-                    <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-slate-100 text-slate-700">${e.period}</span>
-                  </div>
-                  <div class="text-xs font-medium text-muted">${e.org}</div>
-                  <ul class="pt-2 space-y-1.5 text-sm text-muted list-disc list-inside">
-                    ${e.bullets.map(b => `<li>${b}</li>`).join('')}
-                  </ul>
-                </div>
-              `).join('')}
-            </div>
-          </section>
-
-          <section class="grid md:grid-cols-2 gap-5">
-            <div class="card-surface rounded-2xl p-5 space-y-3">
-              <h2 class="text-base font-semibold text-ink">${c.eduTitle}</h2>
-              <div class="space-y-3">
-                ${edus.map(item => `
-                  <div class="p-3 rounded-xl bg-slate-50 border border-line">
-                    <div class="text-sm font-semibold text-ink">${item.title}</div>
-                    <div class="text-xs text-muted mt-0.5">${item.sub}</div>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-
-            <div class="card-surface rounded-2xl p-5 flex flex-col justify-between space-y-4">
-              <div>
-                <h2 class="text-base font-semibold text-ink">${c.resumeTitle}</h2>
-                <p class="text-sm text-muted mt-1.5 leading-relaxed">${c.resumeDesc}</p>
-              </div>
-              <div class="flex flex-col gap-2">
-                <button type="button" data-resume="TH" class="w-full px-4 py-2.5 rounded-xl bg-ink text-white text-xs font-medium hover:bg-slate-800 transition flex items-center justify-center gap-2">
-                  <i data-lucide="file-down" class="w-4 h-4"></i>
-                  <span>${c.resumeBtnTh}</span>
-                </button>
-                <button type="button" data-resume="EN" class="w-full px-4 py-2.5 rounded-xl bg-white border border-line text-ink text-xs font-medium hover:bg-slate-50 transition flex items-center justify-center gap-2">
-                  <i data-lucide="file-down" class="w-4 h-4"></i>
-                  <span>${c.resumeBtnEn}</span>
-                </button>
-              </div>
-            </div>
-          </section>
-        </div>
-      `;
-    }
-
-    function renderContact() {
-      const c = t();
-      const channels = [
-        { label: 'GitHub', value: 'https://github.com/OkayOkay101', icon: 'github' },
-        { label: 'Email [Placeholder]', value: 'contact@tanatep-placeholder.dev', icon: 'mail' },
-        { label: 'LinkedIn [Placeholder]', value: 'linkedin.com/in/tanatep-placeholder', icon: 'linkedin' },
-        { label: 'Line / Discord [Placeholder]', value: '@OkayOkay101 (Placeholder)', icon: 'message-circle' },
-      ];
-
-      return `
-        <div class="max-w-4xl space-y-8 fade-in">
-          <div>
-            <h1 class="text-2xl sm:text-3xl font-bold text-ink">${c.contactPageTitle}</h1>
-            <p class="text-sm sm:text-base text-muted mt-2 leading-relaxed">${c.contactPageDesc}</p>
-          </div>
-
-          <div class="grid md:grid-cols-12 gap-6 items-start">
-            <!-- Channels -->
-            <div class="md:col-span-5 space-y-3">
-              <h2 class="text-sm font-semibold text-ink">${c.contactChannelsTitle}</h2>
-              ${channels.map(ch => `
-                <div class="card-surface rounded-xl p-4 flex items-center justify-between gap-3">
-                  <div class="min-w-0">
-                    <div class="text-xs font-semibold text-ink flex items-center gap-1.5">
-                      <i data-lucide="${ch.icon}" class="w-3.5 h-3.5 text-muted"></i>
-                      <span>${ch.label}</span>
-                    </div>
-                    <div class="text-xs font-mono text-muted truncate mt-1">${ch.value}</div>
-                  </div>
-                  <button type="button" data-copy="${ch.value}" class="px-2.5 py-1 rounded-lg border border-line text-xs font-medium text-ink hover:bg-slate-50 shrink-0">
-                    ${c.copyBtn}
-                  </button>
-                </div>
-              `).join('')}
-            </div>
-
-            <!-- Interview Form -->
-            <form id="contact-form" class="md:col-span-7 card-surface rounded-2xl p-6 space-y-4">
-              <h2 class="text-base font-semibold text-ink">${c.formTitle}</h2>
-              <div class="grid sm:grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs font-medium text-ink mb-1">${c.formName}</label>
-                  <input required type="text" class="w-full px-3 py-2 text-sm rounded-xl border border-line bg-paper focus:outline-none focus:border-ink" />
-                </div>
-                <div>
-                  <label class="block text-xs font-medium text-ink mb-1">${c.formEmail}</label>
-                  <input required type="email" class="w-full px-3 py-2 text-sm rounded-xl border border-line bg-paper focus:outline-none focus:border-ink" />
-                </div>
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-ink mb-1">${c.formRole}</label>
-                <input required type="text" class="w-full px-3 py-2 text-sm rounded-xl border border-line bg-paper focus:outline-none focus:border-ink" />
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-ink mb-1">${c.formMsg}</label>
-                <textarea required rows="3" class="w-full px-3 py-2 text-sm rounded-xl border border-line bg-paper focus:outline-none focus:border-ink"></textarea>
-              </div>
-              <button type="submit" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-ink text-white text-sm font-medium hover:bg-slate-800 transition">
-                ${c.formSubmit}
-              </button>
-            </form>
-          </div>
-        </div>
-      `;
-    }
-
-    function initRadarChart() {
-      const canvas = document.getElementById('skills-radar');
-      if (!canvas || typeof Chart === 'undefined') return;
-      if (STATE.chartInstance) {
-        STATE.chartInstance.destroy();
-      }
-      const labels = STATE.lang === 'th'
-        ? ['Automation', 'Cybersecurity', 'AI Tooling', 'Full-Stack Web', 'Data & Analytics', 'DevOps / Docker']
-        : ['Automation', 'Cybersecurity', 'AI Tooling', 'Full-Stack Web', 'Data & Analytics', 'DevOps / Docker'];
-
-      STATE.chartInstance = new Chart(canvas, {
-        type: 'radar',
-        data: {
-          labels,
-          datasets: [{
-            label: 'T-Shaped Depth',
-            data: [92, 86, 90, 82, 80, 78],
-            backgroundColor: 'rgba(15, 23, 42, 0.08)',
-            borderColor: '#0F172A',
-            borderWidth: 2,
-            pointBackgroundColor: '#0F172A',
-            pointRadius: 3,
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: {
-            r: {
-              min: 0,
-              max: 100,
-              ticks: { display: false, stepSize: 25 },
-              grid: { color: '#E2E8F0' },
-              angleLines: { color: '#E2E8F0' },
-              pointLabels: {
-                color: '#334155',
-                font: { size: 11, family: '"Noto Sans Thai", Inter, sans-serif' }
-              }
-            }
-          }
-        }
-      });
+    function closeVideoModal() {
+      document.getElementById('video-modal').classList.add('hidden');
+      document.getElementById('video-modal-iframe').src = '';
     }
 
     function renderCmdList(query = '') {
-      const c = t();
       const q = query.trim().toLowerCase();
       const items = [
-        ...c.nav.map(n => ({ type: 'nav', id: n.id, label: n.label, meta: 'Page' })),
-        ...PROJECTS.map(p => ({ type: 'case', id: p.id, label: p.title, meta: 'Case Study' })),
-        { type: 'lang', id: STATE.lang === 'th' ? 'en' : 'th', label: STATE.lang === 'th' ? 'Switch to English (EN)' : 'สลับเป็นภาษาไทย (TH)', meta: 'Language' }
-      ].filter(i => !q || i.label.toLowerCase().includes(q) || i.meta.toLowerCase().includes(q));
+        ...REPOS.map(r => ({ type: 'repo', label: r.name, sub: r.lang, url: r.url })),
+        ...VIDEOS.map(v => ({ type: 'video', label: v.title, sub: 'YouTube', id: v.id })),
+        { type: 'lang', label: STATE.lang === 'th' ? 'Switch to English (EN)' : 'สลับเป็นภาษาไทย (TH)', sub: 'Language', lang: STATE.lang === 'th' ? 'en' : 'th' },
+      ].filter(i => !q || i.label.toLowerCase().includes(q) || (i.sub || '').toLowerCase().includes(q));
 
-      document.getElementById('cmd-list').innerHTML = items.map(i => `
-        <button type="button" data-cmd-type="${i.type}" data-cmd-id="${i.id}" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm hover:bg-slate-100 text-left">
-          <span class="font-medium text-ink">${i.label}</span>
-          <span class="text-[11px] font-mono text-muted">${i.meta}</span>
+      document.getElementById('cmd-list').innerHTML = items.slice(0, 12).map(i => `
+        <button type="button" data-cmd-type="${i.type}" data-cmd-url="${i.url || ''}" data-cmd-id="${i.id || ''}" data-cmd-lang="${i.lang || ''}"
+          class="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-sm hover:bg-slate-100 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span class="font-medium text-ink truncate">${i.label}</span>
+          <span class="text-xs font-mono text-muted shrink-0">${i.sub}</span>
         </button>
       `).join('');
     }
@@ -1123,7 +773,6 @@
     function openCmdModal() {
       const modal = document.getElementById('cmd-modal');
       const input = document.getElementById('cmd-input');
-      input.placeholder = t().cmdPlaceholder;
       input.value = '';
       renderCmdList('');
       modal.classList.remove('hidden');
@@ -1134,85 +783,63 @@
       document.getElementById('cmd-modal').classList.add('hidden');
     }
 
-    function render() {
-      renderNav();
-      const main = document.getElementById('app-main');
-      if (STATE.page === 'home') main.innerHTML = renderHome();
-      else if (STATE.page === 'skills') main.innerHTML = renderSkills();
-      else if (STATE.page === 'projects') main.innerHTML = renderProjects();
-      else if (STATE.page === 'case-study') main.innerHTML = renderCaseStudy();
-      else if (STATE.page === 'experience') main.innerHTML = renderExperience();
-      else if (STATE.page === 'contact') main.innerHTML = renderContact();
-
-      if (STATE.page === 'skills') {
-        initRadarChart();
-      }
-      if (typeof lucide !== 'undefined') {
-        lucide.createIcons();
-      }
-    }
-
-    // Global Event Delegation
+    // Event Listeners
     document.addEventListener('click', (e) => {
-      const navBtn = e.target.closest('[data-nav]');
-      if (navBtn) {
-        navigate(navBtn.getAttribute('data-nav'));
+      const catBtn = e.target.closest('[data-cat]');
+      if (catBtn) {
+        STATE.category = catBtn.getAttribute('data-cat');
+        renderFilters();
+        renderRepos();
         return;
       }
-      const caseBtn = e.target.closest('[data-case]');
-      if (caseBtn) {
-        navigate('case-study', caseBtn.getAttribute('data-case'));
+
+      const vidBtn = e.target.closest('[data-video-id]');
+      if (vidBtn) {
+        openVideoModal(vidBtn.getAttribute('data-video-id'));
         return;
       }
-      const lensBtn = e.target.closest('[data-lens]');
-      if (lensBtn) {
-        STATE.lens = lensBtn.getAttribute('data-lens');
-        render();
-        return;
-      }
-      const filterBtn = e.target.closest('[data-filter]');
-      if (filterBtn) {
-        STATE.projectFilter = filterBtn.getAttribute('data-filter');
-        render();
-        return;
-      }
-      const copyBtn = e.target.closest('[data-copy]');
-      if (copyBtn) {
-        copyText(copyBtn.getAttribute('data-copy'));
-        return;
-      }
-      const resumeBtn = e.target.closest('[data-resume]');
-      if (resumeBtn) {
-        const lang = resumeBtn.getAttribute('data-resume');
-        showToast(STATE.lang === 'th'
-          ? `ตัวอย่าง: พร้อมเชื่อมไฟล์ Resume (${lang}) PDF จริงของคุณที่นี่`
-          : `Demo: Ready to link your real ${lang} Resume PDF here`);
-        return;
-      }
+
       const cmdItem = e.target.closest('[data-cmd-type]');
       if (cmdItem) {
         const type = cmdItem.getAttribute('data-cmd-type');
-        const id = cmdItem.getAttribute('data-cmd-id');
         closeCmdModal();
-        if (type === 'nav') navigate(id);
-        else if (type === 'case') navigate('case-study', id);
-        else if (type === 'lang') { STATE.lang = id; render(); }
+        if (type === 'repo') {
+          window.open(cmdItem.getAttribute('data-cmd-url'), '_blank', 'noopener,noreferrer');
+        } else if (type === 'video') {
+          openVideoModal(cmdItem.getAttribute('data-cmd-id'));
+        } else if (type === 'lang') {
+          STATE.lang = cmdItem.getAttribute('data-cmd-lang');
+          applyLanguage();
+        }
       }
     });
 
-    document.addEventListener('submit', (e) => {
-      if (e.target && e.target.id === 'contact-form') {
-        e.preventDefault();
-        e.target.reset();
-        showToast(t().formSuccess);
-      }
+    document.getElementById('repo-search').addEventListener('input', (e) => {
+      STATE.search = e.target.value;
+      renderRepos();
     });
 
-    document.getElementById('lang-th').addEventListener('click', () => { STATE.lang = 'th'; render(); });
-    document.getElementById('lang-en').addEventListener('click', () => { STATE.lang = 'en'; render(); });
-    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
-      document.getElementById('mobile-nav').classList.toggle('hidden');
+    document.getElementById('lang-th').addEventListener('click', () => { STATE.lang = 'th'; applyLanguage(); });
+    document.getElementById('lang-en').addEventListener('click', () => { STATE.lang = 'en'; applyLanguage(); });
+
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+    mobileBtn.addEventListener('click', () => {
+      const hidden = mobileNav.classList.toggle('hidden');
+      mobileBtn.setAttribute('aria-expanded', String(!hidden));
     });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.add('hidden');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.getElementById('video-modal-close').addEventListener('click', closeVideoModal);
+    document.getElementById('video-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'video-modal') closeVideoModal();
+    });
+
     document.getElementById('cmd-btn').addEventListener('click', openCmdModal);
     document.getElementById('cmd-close').addEventListener('click', closeCmdModal);
     document.getElementById('cmd-input').addEventListener('input', (e) => renderCmdList(e.target.value));
@@ -1226,13 +853,13 @@
         openCmdModal();
       } else if (e.key === 'Escape') {
         closeCmdModal();
+        closeVideoModal();
       }
     });
 
-    window.addEventListener('hashchange', () => { syncHash(); render(); });
-
-    syncHash();
-    render();
+    // Init
+    applyLanguage();
+    syncGitHubRepos();
   </script>
 </body>
 </html>
